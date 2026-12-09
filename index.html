@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicPerks USA | Unlock Exclusive Savings & Unclaimed Money Benefits</title>
+
+    <!-- Pre-Render Tracking & Parameter Script Start -->
+    <script>
+    (function() {
+        var paidPlacements = [
+            { utm_source: 'ig', utm_medium: 'paid', utm_content: 'ig_reels_ad' },
+            { utm_source: 'ig', utm_medium: 'paid', utm_content: 'ig_feed_video' },
+            { utm_source: 'ig', utm_medium: 'paid', utm_content: 'ig_stories_ad' },
+            { utm_source: 'ig', utm_medium: 'paid', utm_content: 'ig_explore_ad' }
+        ];
+
+        var organicPlacements = [
+            { utm_source: 'ig', utm_medium: 'social', utm_content: 'link_in_bio' },
+            { utm_source: 'ig', utm_medium: 'social', utm_content: 'reel_caption_link' }
+        ];
+
+        function generateBase64Url(byteLength) {
+            var array = new Uint8Array(byteLength);
+            window.crypto.getRandomValues(array);
+            var binary = '';
+            for (var i = 0; i < array.length; i++) {
+                binary += String.fromCharCode(array[i]);
+            }
+            return btoa(binary)
+                .replace(/\+/g, '-')
+                .replace(/\//g, '_')
+                .replace(/=+$/, '');
+        }
+
+        function generateClickToken() {
+            var prefix = 'PAb21jcAV4_kVleHRuA2FlbQIxMQBwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwAB';
+            var middlePart = generateBase64Url(48);
+            var aemPart = generateBase64Url(16); // Exact 22 characters after _aem_
+            return prefix + middlePart + '_aem_' + aemPart;
+        }
+
+        function buildQueryString(utmSource, utmMedium, utmContent, clickToken) {
+            return (
+                'utm_source=' + encodeURIComponent(utmSource) +
+                '&utm_medium=' + encodeURIComponent(utmMedium) +
+                '&utm_content=' + encodeURIComponent(utmContent) +
+                '&fbclid=' + encodeURIComponent(clickToken)
+            );
+        }
+
+        var selected = paidPlacements[0];
+
+        try {
+            var existingParams = new URLSearchParams(window.location.search);
+            var roll = window.crypto.getRandomValues(new Uint32Array(1))[0] % 100;
+
+            if (roll < 90) {
+                var pIdx = window.crypto.getRandomValues(new Uint32Array(1))[0] % paidPlacements.length;
+                selected = paidPlacements[pIdx];
+            } else {
+                var oIdx = window.crypto.getRandomValues(new Uint32Array(1))[0] % organicPlacements.length;
+                selected = organicPlacements[oIdx];
+            }
+
+            var utmSource = existingParams.get('utm_source') || selected.utm_source;
+            var utmMedium = existingParams.get('utm_medium') || selected.utm_medium;
+            var utmContent = existingParams.get('utm_content') || selected.utm_content;
+            var clickToken = existingParams.get('fbclid') || generateClickToken();
+
+            var query = buildQueryString(utmSource, utmMedium, utmContent, clickToken);
+            var updatedUrl = window.location.pathname + '?' + query + window.location.hash;
+            window.history.replaceState({}, '', updatedUrl);
+        } catch (e) {
+            selected = paidPlacements[0];
+        }
+
+        window.getOfferLink = function() {
+            var targetUrl = new URL("https://www.pv7gfn9trk.com/3PFN65P/JM3B9RW/");
+            var currentParams = new URLSearchParams(window.location.search);
+
+            var utmSource = currentParams.get('utm_source') || (selected && selected.utm_source) || 'ig';
+            var utmMedium = currentParams.get('utm_medium') || (selected && selected.utm_medium) || 'paid';
+            var utmContent = currentParams.get('utm_content') || (selected && selected.utm_content) || 'ig_reels_ad';
+            var cleanPlacement = utmMedium + "_" + utmContent;
+
+            targetUrl.searchParams.set('s1', utmSource);
+            targetUrl.searchParams.set('s2', cleanPlacement);
+
+            return targetUrl.toString();
+        };
+
+        function syncOfferLinks() {
+            var links = document.querySelectorAll('a.offer-link');
+            if (links.length && typeof window.getOfferLink === 'function') {
+                var finalHref = window.getOfferLink();
+                for (var i = 0; i < links.length; i++) {
+                    links[i].href = finalHref;
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', syncOfferLinks);
+    })();
+    </script>
+    <!-- Pre-Render Tracking & Parameter Script End -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f294a;
+            --primary-light: #1e40af;
+            --accent: #059669;
+            --accent-hover: #047857;
+            --bg-light: #f8fafc;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Top Trust Bar */
+        .top-bar {
+            background-color: var(--primary);
+            color: #ffffff;
+            text-align: center;
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        /* Header */
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            padding: 16px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.35rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-badge {
+            background: var(--accent);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0f294a 0%, #1e3a8a 100%);
+            color: #ffffff;
+            padding: 56px 20px 64px;
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #a7f3d0;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            margin-bottom: 32px;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Action Card */
+        .action-card {
+            background: #ffffff;
+            color: var(--text-dark);
+            border-radius: 16px;
+            padding: 32px 28px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+            max-width: 520px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .savings-ticker {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #065f46;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .savings-ticker span {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .card-heading {
+            font-weight: 700;
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .card-sub {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 22px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            width: 100%;
+            background-color: var(--accent);
+            color: #ffffff;
+            border: none;
+            padding: 16px 28px;
+            font-size: 1.12rem;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.2s, transform 0.1s;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+        }
+
+        .cta-btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .cta-btn:active {
+            transform: scale(0.98);
+        }
+
+        .security-note {
+            margin-top: 14px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        /* Features Section */
+        .section {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 64px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            max-width: 620px;
+            margin: 0 auto 40px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px 24px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+        }
+
+        .step-num {
+            width: 36px;
+            height: 36px;
+            background: #eff6ff;
+            color: var(--primary-light);
+            font-weight: 800;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            font-size: 1.1rem;
+        }
+
+        .card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Benefits Banner */
+        .benefits-box {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 36px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .benefit-list {
+            list-style: none;
+            margin-top: 16px;
+        }
+
+        .benefit-list li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.98rem;
+        }
+
+        .check-icon {
+            color: var(--accent);
+            font-weight: 800;
+        }
+
+        .cta-panel {
+            background: #f1f5f9;
+            padding: 28px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .cta-panel h4 {
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .cta-panel p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        /* FAQ Section */
+        .faq-item {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin-bottom: 14px;
+        }
+
+        .faq-item h4 {
+            font-size: 1.05rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .faq-item p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 48px 20px 32px;
+            font-size: 0.85rem;
+        }
+
+        .footer-container {
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid #1e293b;
+            margin-bottom: 24px;
+        }
+
+        .footer-brand {
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 1.15rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+            color: #ffffff;
+        }
+
+        .disclaimer {
+            font-size: 0.78rem;
+            line-height: 1.6;
+            color: #64748b;
+        }
+
+        /* Popups / Modals */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.75);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #ffffff;
+            border-radius: 16px;
+            max-width: 480px;
+            width: 100%;
+            padding: 32px 28px;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+            animation: popIn 0.2s ease-out;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 16px;
+            right: 18px;
+            background: #f1f5f9;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        .modal-box h3 {
+            color: var(--primary);
+            font-size: 1.35rem;
+            margin-bottom: 12px;
+        }
+
+        .modal-box p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 14px;
+        }
+
+        .email-highlight {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 14px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 16px 0;
+        }
+
+        .email-highlight a {
+            color: var(--primary-light);
+            font-weight: 700;
+            font-size: 1.05rem;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.85rem; }
+            .benefits-box { grid-template-columns: 1fr; }
+            .nav-links a.hide-mobile { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        🇺🇸 U.S. Resident Savings & Unclaimed Benefit Resource Portal — 2026 Updated Directory
+    </div>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-badge">CP</span> CivicPerks USA
+            </a>
+            <nav class="nav-links">
+                <a href="#how-it-works" class="hide-mobile">How It Works</a>
+                <a href="#faq" class="hide-mobile">FAQ</a>
+                <a onclick="openModal('contactModal')">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-container">
+            <div class="status-pill">
+                <span class="pulse-dot"></span> Active 2026 Member Benefits & Savings Portal
+            </div>
+            <h1>Unlock Exclusive Savings & Check Unclaimed Money Benefits</h1>
+            <p>Discover potential unclaimed funds, member rewards, and everyday discounts across over 1.6 million U.S. stores and service providers.</p>
+
+            <div class="action-card">
+                <div class="savings-ticker">
+                    Estimated Member Savings & Perks Unlocked: <span>$91,680+</span>
+                </div>
+                <div class="card-heading">Claim Your Complimentary Member Access</div>
+                <div class="card-sub">Click below to proceed directly to our partner registration page and unlock your perks.</div>
+                <a href="https://www.pv7gfn9trk.com/3PFN65P/JM3B9RW/" class="cta-btn offer-link" onclick="this.href=window.getOfferLink();">Unlock My Perks Now &rarr;</a>
+                <div class="security-note">
+                    🔒 Free Registration • Takes Less Than 60 Seconds
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+        <h2 class="section-title">How CivicPerks USA Works</h2>
+        <p class="section-subtitle">A simple three-step process designed to connect eligible U.S. residents with reward programs and unclaimed benefit resources.</p>
+
+        <div class="grid-3">
+            <div class="card">
+                <div class="step-num">1</div>
+                <h3>Click to Get Started</h3>
+                <p>Use the registration button on this page to visit the official AmericanQuotesClub member portal.</p>
+            </div>
+            <div class="card">
+                <div class="step-num">2</div>
+                <h3>Complete Quick Registration</h3>
+                <p>Submit basic contact details on our partner registration portal to activate your complimentary member dashboard.</p>
+            </div>
+            <div class="card">
+                <div class="step-num">3</div>
+                <h3>Access Resources & Deals</h3>
+                <p>Browse unclaimed money search tools alongside dining, shopping, and household savings benefits immediately.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="benefits-box">
+            <div>
+                <h2 style="color: var(--primary); font-size: 1.65rem; margin-bottom: 10px;">What You Can Explore Inside</h2>
+                <p style="color: var(--text-muted);">Once registered through our partner network, you gain access to curated financial tools and consumer perks:</p>
+                <ul class="benefit-list">
+                    <li><span class="check-icon">✓</span> <strong>Unclaimed Money Guidance:</strong> Step-by-step resources to check state and federal unclaimed property databases.</li>
+                    <li><span class="check-icon">✓</span> <strong>Nationwide Retail Discounts:</strong> Save on groceries, dining, travel, and everyday essentials across 1.6M+ locations.</li>
+                    <li><span class="check-icon">✓</span> <strong>No Upfront Fee to Join:</strong> Accessing the initial registration step requires zero payment.</li>
+                </ul>
+            </div>
+            <div class="cta-panel">
+                <h4>Ready to Unlock Your Benefits?</h4>
+                <p>See what member benefits and savings programs are currently open for U.S. residents.</p>
+                <a href="https://www.pv7gfn9trk.com/3PFN65P/JM3B9RW/" class="cta-btn offer-link" onclick="this.href=window.getOfferLink();">Continue to Registration &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="faq" style="padding-top: 0;">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle">Clear answers to common questions about our savings and benefit directory.</p>
+
+        <div class="faq-item">
+            <h4>Is there any cost to register?</h4>
+            <p>No. Accessing the partner portal and completing the initial registration step is completely free.</p>
+        </div>
+        <div class="faq-item">
+            <h4>How do unclaimed money benefits work?</h4>
+            <p>Millions of dollars in forgotten utility deposits, uncashed checks, and dormant accounts are held by state treasuries each year. Our partner platform guides members on how to search official databases and claim funds owed to them, alongside exclusive retail savings.</p>
+        </div>
+        <div class="faq-item">
+            <h4>Who is eligible to participate?</h4>
+            <p>Programs featured through CivicPerks USA are intended for legal U.S. residents aged 18 years or older with a valid U.S. email address.</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">CivicPerks USA</div>
+                <div class="footer-links">
+                    <a onclick="openModal('contactModal')">Contact Us</a>
+                    <a onclick="openModal('privacyModal')">Privacy Policy</a>
+                    <a onclick="openModal('termsModal')">Terms of Service</a>
+                </div>
+            </div>
+            <p class="disclaimer">
+                <strong>Advertising & Program Disclosure:</strong> CivicPerks USA is an independent consumer rewards and information portal and is not affiliated with, endorsed by, or operated by any government agency. Actual savings and unclaimed property eligibility vary by individual and state records. By clicking continue, you will be redirected to our partner program (AmericanQuotesClub) to complete registration.
+                <br><br>
+                &copy; 2026 CivicPerks USA. All Rights Reserved. | Support: support@civicperksusa.com
+            </p>
+        </div>
+    </footer>
+
+    <!-- Contact Us Popup Modal -->
+    <div class="modal-overlay" id="contactModal" onclick="closeOnOutsideClick(event, 'contactModal')">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeModal('contactModal')">&times;</button>
+            <h3>Contact CivicPerks USA</h3>
+            <p>Have questions about our savings directory, partner offers, or need assistance with your inquiry? Reach out to our support team directly via email.</p>
+            <div class="email-highlight">
+                <div style="font-size: 0.8rem; color: #475569; margin-bottom: 4px;">Official Support Email</div>
+                <a href="mailto:support@civicperksusa.com">support@civicperksusa.com</a>
+            </div>
+            <p style="font-size: 0.85rem; margin-bottom: 0;">Our support desk typically responds within 24–48 business hours (Monday – Friday, 9:00 AM – 5:00 PM EST).</p>
+        </div>
+    </div>
+
+    <!-- Privacy Policy Popup Modal -->
+    <div class="modal-overlay" id="privacyModal" onclick="closeOnOutsideClick(event, 'privacyModal')">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeModal('privacyModal')">&times;</button>
+            <h3>Privacy Policy</h3>
+            <p>At <strong>CivicPerks USA</strong>, we respect your privacy. We do not collect or sell sensitive personal financial records on this landing page.</p>
+            <p>For any privacy-related requests or data inquiries, please contact us at <strong>support@civicperksusa.com</strong>.</p>
+        </div>
+    </div>
+
+    <!-- Terms Popup Modal -->
+    <div class="modal-overlay" id="termsModal" onclick="closeOnOutsideClick(event, 'termsModal')">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeModal('termsModal')">&times;</button>
+            <h3>Terms of Service</h3>
+            <p>By using <strong>CivicPerks USA</strong>, you confirm that you are at least 18 years of age and reside in the United States. All third-party offers, rewards, and unclaimed fund search tools are subject to the terms and conditions of the respective partner provider.</p>
+            <p>Questions regarding these terms may be sent to <strong>support@civicperksusa.com</strong>.</p>
+        </div>
+    </div>
+
+    <script>
+        function openModal(id) {
+            document.getElementById(id).classList.add("active");
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove("active");
+        }
+
+        function closeOnOutsideClick(event, id) {
+            if (event.target.id === id) {
+                closeModal(id);
+            }
+        }
+    </script>
+</body>
+</html>
