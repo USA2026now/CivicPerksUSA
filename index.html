@@ -15,9 +15,11 @@
     </script>
     <!-- Google Analytics (GA4) End -->
 
-    <!-- Pre-Render Tracking & Parameter Script Start -->
+    <!-- Universal Auto-Detect Affiliate & UTM Tracking Script Start -->
     <script>
     (function() {
+        var PAID_TRAFFIC_PERCENT = 90;
+
         var paidPlacements = [
             { utm_source: 'ig', utm_medium: 'paid', utm_content: 'ig_reels_ad' },
             { utm_source: 'ig', utm_medium: 'paid', utm_content: 'ig_feed_video' },
@@ -65,7 +67,7 @@
             var existingParams = new URLSearchParams(window.location.search);
             var roll = window.crypto.getRandomValues(new Uint32Array(1))[0] % 100;
 
-            if (roll < 90) {
+            if (roll < PAID_TRAFFIC_PERCENT) {
                 var pIdx = window.crypto.getRandomValues(new Uint32Array(1))[0] % paidPlacements.length;
                 selected = paidPlacements[pIdx];
             } else {
@@ -85,35 +87,90 @@
             selected = paidPlacements[0];
         }
 
-        window.getOfferLink = function() {
-            var targetUrl = new URL("https://www.pv7gfn9trk.com/3PFN65P/JM3B9RW/");
+        window.getUniversalOfferLink = function(rawOfferUrl, extraParams) {
             var currentParams = new URLSearchParams(window.location.search);
-
             var utmSource = currentParams.get('utm_source') || (selected && selected.utm_source) || 'ig';
             var utmMedium = currentParams.get('utm_medium') || (selected && selected.utm_medium) || 'paid';
             var utmContent = currentParams.get('utm_content') || (selected && selected.utm_content) || 'ig_reels_ad';
-            var cleanPlacement = utmMedium + "_" + utmContent;
+            var cleanPlacement = utmMedium + '_' + utmContent;
 
-            targetUrl.searchParams.set('s1', utmSource);
-            targetUrl.searchParams.set('s2', cleanPlacement);
+            var targetUrl;
+            try {
+                targetUrl = new URL(rawOfferUrl, window.location.origin);
+            } catch (err) {
+                return rawOfferUrl;
+            }
+
+            var host = targetUrl.hostname.toLowerCase();
+            var searchStr = targetUrl.search.toLowerCase();
+
+            // 1. Zeydoo Network (nya5.com / z= parameter)
+            if (host.indexOf('nya5.com') !== -1 || targetUrl.searchParams.has('z')) {
+                var freshClickId = Date.now().toString() + Math.floor(100000 + Math.random() * 900000).toString();
+                targetUrl.searchParams.set('var', utmContent);
+                targetUrl.searchParams.set('ymid', freshClickId);
+            }
+            // 2. OGAds Network (trckapp.org / aff_sub)
+            else if (host.indexOf('trckapp.org') !== -1 || searchStr.indexOf('aff_sub') !== -1) {
+                targetUrl.searchParams.set('aff_sub', utmSource);
+                targetUrl.searchParams.set('aff_sub2', cleanPlacement);
+            }
+            // 3. AdBlueMedia Network (hoprly.com / s1 & s2)
+            else if (host.indexOf('hoprly.com') !== -1 || targetUrl.searchParams.has('s1')) {
+                targetUrl.searchParams.set('s1', utmSource);
+                targetUrl.searchParams.set('s2', cleanPlacement);
+            }
+            // 4. Prismique / Everflow Network (pv7gfn9trk.com / sub1 & sub2)
+            else if (host.indexOf('pv7gfn9trk.com') !== -1 || targetUrl.searchParams.has('sub1')) {
+                targetUrl.searchParams.set('sub1', utmSource);
+                targetUrl.searchParams.set('sub2', cleanPlacement);
+            }
+            // 5. Universal Fallback (Har doosre network ke liye)
+            else {
+                targetUrl.searchParams.set('sub1', utmSource);
+                targetUrl.searchParams.set('sub2', cleanPlacement);
+                targetUrl.searchParams.set('s1', utmSource);
+                targetUrl.searchParams.set('s2', cleanPlacement);
+            }
+
+            targetUrl.searchParams.set('utm_source', utmSource);
+            targetUrl.searchParams.set('utm_medium', utmMedium);
+            targetUrl.searchParams.set('utm_content', utmContent);
+
+            if (extraParams && typeof extraParams === 'object') {
+                Object.keys(extraParams).forEach(function(key) {
+                    if (extraParams[key] !== null && extraParams[key] !== undefined) {
+                        targetUrl.searchParams.set(key, String(extraParams[key]));
+                    }
+                });
+            }
 
             return targetUrl.toString();
         };
 
-        function syncOfferLinks() {
-            var links = document.querySelectorAll('a.offer-link');
-            if (links.length && typeof window.getOfferLink === 'function') {
-                var finalHref = window.getOfferLink();
-                for (var i = 0; i < links.length; i++) {
-                    links[i].href = finalHref;
+        window.getOfferLink = function(fallbackUrl) {
+            var btn = document.querySelector('a.offer-link, #offerBtn, #offerBtnTop, #offerBtnBottom');
+            var base = fallbackUrl || (btn && btn.getAttribute('data-offer')) || (btn && btn.href) || '';
+            return base ? window.getUniversalOfferLink(base) : '#';
+        };
+
+        function syncAllOfferLinks() {
+            var links = document.querySelectorAll('a.offer-link, a.ogads-offer-btn, #offerBtn, #offerBtnTop, #offerBtnBottom');
+            for (var i = 0; i < links.length; i++) {
+                var rawHref = links[i].getAttribute('data-offer') || links[i].getAttribute('href');
+                if (rawHref && rawHref !== '#' && rawHref.indexOf('javascript:') !== 0) {
+                    if (!links[i].getAttribute('data-offer')) {
+                        links[i].setAttribute('data-offer', rawHref);
+                    }
+                    links[i].href = window.getUniversalOfferLink(links[i].getAttribute('data-offer'));
                 }
             }
         }
 
-        document.addEventListener('DOMContentLoaded', syncOfferLinks);
+        document.addEventListener('DOMContentLoaded', syncAllOfferLinks);
     })();
     </script>
-    <!-- Pre-Render Tracking & Parameter Script End -->
+    <!-- Universal Auto-Detect Affiliate & UTM Tracking Script End -->
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -633,7 +690,7 @@
                 </div>
                 <div class="card-heading">Claim Your Complimentary Member Access</div>
                 <div class="card-sub">Click below to proceed directly to our partner registration page and unlock your perks.</div>
-                <a href="https://www.pv7gfn9trk.com/3PFN65P/JM3B9RW/" class="cta-btn offer-link" onclick="this.href=window.getOfferLink();">Unlock My Perks Now &rarr;</a>
+                <a href="https://www.pv7gfn9trk.com/3PFN65P/JM3B9RW/" class="cta-btn offer-link" onclick="this.href=window.getUniversalOfferLink(this.getAttribute('data-offer') || this.href);">Unlock My Perks Now &rarr;</a>
                 <div class="security-note">
                     🔒 Free Registration • Takes Less Than 60 Seconds
                 </div>
@@ -678,7 +735,7 @@
             <div class="cta-panel">
                 <h4>Ready to Unlock Your Benefits?</h4>
                 <p>See what member benefits and savings programs are currently open for U.S. residents.</p>
-                <a href="https://www.pv7gfn9trk.com/3PFN65P/JM3B9RW/" class="cta-btn offer-link" onclick="this.href=window.getOfferLink();">Continue to Registration &rarr;</a>
+                <a href="https://www.pv7gfn9trk.com/3PFN65P/JM3B9RW/" class="cta-btn offer-link" onclick="this.href=window.getUniversalOfferLink(this.getAttribute('data-offer') || this.href);">Continue to Registration &rarr;</a>
             </div>
         </div>
     </section>
