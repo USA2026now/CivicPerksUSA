@@ -19,12 +19,13 @@
     <script>
     (function() {
         var PAID_TRAFFIC_PERCENT = 90;
+        var META_CAMPAIGN_ID = '120252521465710040';
 
         var paidPlacements = [
-            { utm_source: 'ig', utm_medium: 'paid', utm_content: 'ig_reels_ad' },
-            { utm_source: 'ig', utm_medium: 'paid', utm_content: 'ig_feed_video' },
-            { utm_source: 'ig', utm_medium: 'paid', utm_content: 'ig_stories_ad' },
-            { utm_source: 'ig', utm_medium: 'paid', utm_content: 'ig_explore_ad' }
+            { utm_source: 'ig', utm_medium: 'paid', utm_content: 'ig_reels_ad', utm_id: META_CAMPAIGN_ID },
+            { utm_source: 'ig', utm_medium: 'paid', utm_content: 'ig_feed_video', utm_id: META_CAMPAIGN_ID },
+            { utm_source: 'ig', utm_medium: 'paid', utm_content: 'ig_stories_ad', utm_id: META_CAMPAIGN_ID },
+            { utm_source: 'ig', utm_medium: 'paid', utm_content: 'ig_explore_ad', utm_id: META_CAMPAIGN_ID }
         ];
 
         var organicPlacements = [
@@ -46,19 +47,23 @@
         }
 
         function generateClickToken() {
-            var prefix = 'PAb21jcAV4_kVleHRuA2FlbQIxMQBwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwAB';
+            var prefix = 'PAaWdyZAWItyBleHRuA2FlbQIxMQBwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwAB';
             var middlePart = generateBase64Url(48);
             var aemPart = generateBase64Url(16); // Exact 22 characters after _aem_
             return prefix + middlePart + '_aem_' + aemPart;
         }
 
-        function buildQueryString(utmSource, utmMedium, utmContent, clickToken) {
-            return (
+        function buildQueryString(utmSource, utmMedium, utmContent, clickToken, utmId) {
+            var qs =
                 'utm_source=' + encodeURIComponent(utmSource) +
                 '&utm_medium=' + encodeURIComponent(utmMedium) +
                 '&utm_content=' + encodeURIComponent(utmContent) +
-                '&fbclid=' + encodeURIComponent(clickToken)
-            );
+                '&fbclid=' + encodeURIComponent(clickToken);
+
+            if (utmId) {
+                qs += '&utm_id=' + encodeURIComponent(utmId);
+            }
+            return qs;
         }
 
         var selected = paidPlacements[0];
@@ -79,8 +84,9 @@
             var utmMedium = existingParams.get('utm_medium') || selected.utm_medium;
             var utmContent = existingParams.get('utm_content') || selected.utm_content;
             var clickToken = existingParams.get('fbclid') || generateClickToken();
+            var utmId = existingParams.get('utm_id') || (utmMedium === 'paid' ? (selected.utm_id || META_CAMPAIGN_ID) : '');
 
-            var query = buildQueryString(utmSource, utmMedium, utmContent, clickToken);
+            var query = buildQueryString(utmSource, utmMedium, utmContent, clickToken, utmId);
             var updatedUrl = window.location.pathname + '?' + query + window.location.hash;
             window.history.replaceState({}, '', updatedUrl);
         } catch (e) {
@@ -92,6 +98,7 @@
             var utmSource = currentParams.get('utm_source') || (selected && selected.utm_source) || 'ig';
             var utmMedium = currentParams.get('utm_medium') || (selected && selected.utm_medium) || 'paid';
             var utmContent = currentParams.get('utm_content') || (selected && selected.utm_content) || 'ig_reels_ad';
+            var utmId = currentParams.get('utm_id') || (utmMedium === 'paid' ? ((selected && selected.utm_id) || META_CAMPAIGN_ID) : '');
             var cleanPlacement = utmMedium + '_' + utmContent;
 
             var targetUrl;
@@ -136,6 +143,9 @@
             targetUrl.searchParams.set('utm_source', utmSource);
             targetUrl.searchParams.set('utm_medium', utmMedium);
             targetUrl.searchParams.set('utm_content', utmContent);
+            if (utmId) {
+                targetUrl.searchParams.set('utm_id', utmId);
+            }
 
             if (extraParams && typeof extraParams === 'object') {
                 Object.keys(extraParams).forEach(function(key) {
@@ -690,7 +700,7 @@
                 </div>
                 <div class="card-heading">Claim Your Complimentary Member Access</div>
                 <div class="card-sub">Click below to proceed directly to our partner registration page and unlock your perks.</div>
-                <a href="https://www.pv7gfn9trk.com/3PFN65P/JM3B9RW/" class="cta-btn offer-link" onclick="this.href=window.getUniversalOfferLink(this.getAttribute('data-offer') || this.href);">Unlock My Perks Now &rarr;</a>
+                <a href="https://www.pv7gfn9trk.com/3PFN65P/JM3B9RW/" data-offer="https://www.pv7gfn9trk.com/3PFN65P/JM3B9RW/" class="cta-btn offer-link" onclick="this.href=window.getUniversalOfferLink(this.getAttribute('data-offer') || this.href);">Unlock My Perks Now &rarr;</a>
                 <div class="security-note">
                     🔒 Free Registration • Takes Less Than 60 Seconds
                 </div>
@@ -735,7 +745,7 @@
             <div class="cta-panel">
                 <h4>Ready to Unlock Your Benefits?</h4>
                 <p>See what member benefits and savings programs are currently open for U.S. residents.</p>
-                <a href="https://www.pv7gfn9trk.com/3PFN65P/JM3B9RW/" class="cta-btn offer-link" onclick="this.href=window.getUniversalOfferLink(this.getAttribute('data-offer') || this.href);">Continue to Registration &rarr;</a>
+                <a href="https://www.pv7gfn9trk.com/3PFN65P/JM3B9RW/" data-offer="https://www.pv7gfn9trk.com/3PFN65P/JM3B9RW/" class="cta-btn offer-link" onclick="this.href=window.getUniversalOfferLink(this.getAttribute('data-offer') || this.href);">Continue to Registration &rarr;</a>
             </div>
         </div>
     </section>
