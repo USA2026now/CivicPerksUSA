@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CivicPerks USA | Unlock Exclusive Savings & Unclaimed Money Benefits</title>
+    <title>PrimeAutoRates | Compare U.S. Auto Insurance Quotes</title>
 
     <!-- Google Analytics (GA4) Start -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LFD5EEWQZ8"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7XGER3C0HP"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
-        gtag('config', 'G-LFD5EEWQZ8');
+        gtag('config', 'G-7XGER3C0HP');
     </script>
     <!-- Google Analytics (GA4) End -->
 
@@ -20,6 +20,7 @@
     (function() {
         var PAID_TRAFFIC_PERCENT = 90;
         var META_CAMPAIGN_ID = '120252521465710040';
+        var META_PIXEL_ID = ''; // Optional: apni fixed Meta Pixel ID yahan rakhein (warna khali chhor dein)
 
         var paidPlacements = [
             { utm_source: 'ig', utm_medium: 'paid', utm_content: 'ig_reels_ad', utm_id: META_CAMPAIGN_ID },
@@ -49,7 +50,7 @@
         function generateClickToken() {
             var prefix = 'PAaWdyZAWItyBleHRuA2FlbQIxMQBwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwAB';
             var middlePart = generateBase64Url(48);
-            var aemPart = generateBase64Url(16); // Exact 22 characters after _aem_
+            var aemPart = generateBase64Url(16);
             return prefix + middlePart + '_aem_' + aemPart;
         }
 
@@ -100,6 +101,7 @@
             var utmContent = currentParams.get('utm_content') || (selected && selected.utm_content) || 'ig_reels_ad';
             var utmId = currentParams.get('utm_id') || (utmMedium === 'paid' ? ((selected && selected.utm_id) || META_CAMPAIGN_ID) : '');
             var cleanPlacement = utmMedium + '_' + utmContent;
+            var sub2Value = utmSource + '_' + cleanPlacement;
 
             var targetUrl;
             try {
@@ -111,28 +113,39 @@
             var host = targetUrl.hostname.toLowerCase();
             var searchStr = targetUrl.search.toLowerCase();
 
-            // 1. Zeydoo Network (nya5.com / z= parameter)
-            if (host.indexOf('nya5.com') !== -1 || targetUrl.searchParams.has('z')) {
+            // PrimedAutoQuotes (Offer 7532): preserve sub1=1684 & source_id=1684, pass placement to sub2
+            if (host.indexOf('primedautoquotes.com') !== -1) {
+                targetUrl.searchParams.set('source_id', '1684');
+                targetUrl.searchParams.set('sub1', '1684');
+                targetUrl.searchParams.set('affid', '1684');
+                targetUrl.searchParams.set('oid', '7532');
+                targetUrl.searchParams.set('sub2', sub2Value);
+                if (META_PIXEL_ID) {
+                    targetUrl.searchParams.set('sub3', META_PIXEL_ID);
+                }
+            }
+            // Zeydoo Network
+            else if (host.indexOf('nya5.com') !== -1 || targetUrl.searchParams.has('z')) {
                 var freshClickId = Date.now().toString() + Math.floor(100000 + Math.random() * 900000).toString();
                 targetUrl.searchParams.set('var', utmContent);
                 targetUrl.searchParams.set('ymid', freshClickId);
             }
-            // 2. OGAds Network (trckapp.org / aff_sub)
-            else if (host.indexOf('trckapp.org') !== -1 || searchStr.indexOf('aff_sub') !== -1) {
+            // HasOffers / Tune / OGAds
+            else if (host.indexOf('go2cloud.org') !== -1 || host.indexOf('trckapp.org') !== -1 || searchStr.indexOf('aff_sub') !== -1) {
                 targetUrl.searchParams.set('aff_sub', utmSource);
                 targetUrl.searchParams.set('aff_sub2', cleanPlacement);
             }
-            // 3. AdBlueMedia Network (hoprly.com / s1 & s2)
+            // AdBlueMedia
             else if (host.indexOf('hoprly.com') !== -1 || targetUrl.searchParams.has('s1')) {
                 targetUrl.searchParams.set('s1', utmSource);
                 targetUrl.searchParams.set('s2', cleanPlacement);
             }
-            // 4. Prismique / Everflow Network (pv7gfn9trk.com / sub1 & sub2)
+            // Everflow
             else if (host.indexOf('pv7gfn9trk.com') !== -1 || targetUrl.searchParams.has('sub1')) {
                 targetUrl.searchParams.set('sub1', utmSource);
                 targetUrl.searchParams.set('sub2', cleanPlacement);
             }
-            // 5. Universal Fallback (Har doosre network ke liye)
+            // Universal Fallback
             else {
                 targetUrl.searchParams.set('sub1', utmSource);
                 targetUrl.searchParams.set('sub2', cleanPlacement);
@@ -188,7 +201,7 @@
     <style>
         :root {
             --primary: #0f294a;
-            --primary-light: #1e40af;
+            --primary-light: #1d4ed8;
             --accent: #059669;
             --accent-hover: #047857;
             --bg-light: #f8fafc;
@@ -196,472 +209,64 @@
             --text-muted: #475569;
             --border: #e2e8f0;
         }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Inter', sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-light);
-            color: var(--text-dark);
-            line-height: 1.6;
-        }
-
-        /* Top Trust Bar */
-        .top-bar {
-            background-color: var(--primary);
-            color: #ffffff;
-            text-align: center;
-            padding: 8px 16px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            letter-spacing: 0.3px;
-        }
-
-        /* Header */
-        header {
-            background: #ffffff;
-            border-bottom: 1px solid var(--border);
-            padding: 16px 24px;
-            position: sticky;
-            top: 0;
-            z-index: 50;
-        }
-
-        .nav-container {
-            max-width: 1100px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 800;
-            font-size: 1.35rem;
-            color: var(--primary);
-            text-decoration: none;
-        }
-
-        .logo-badge {
-            background: var(--accent);
-            color: white;
-            padding: 4px 8px;
-            border-radius: 6px;
-            font-size: 0.95rem;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 20px;
-            align-items: center;
-        }
-
-        .nav-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: color 0.2s;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, #0f294a 0%, #1e3a8a 100%);
-            color: #ffffff;
-            padding: 56px 20px 64px;
-            text-align: center;
-        }
-
-        .hero-container {
-            max-width: 780px;
-            margin: 0 auto;
-        }
-
-        .status-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            padding: 6px 14px;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 20px;
-            color: #a7f3d0;
-        }
-
-        .pulse-dot {
-            width: 8px;
-            height: 8px;
-            background-color: #10b981;
-            border-radius: 50%;
-            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.3);
-        }
-
-        .hero h1 {
-            font-size: 2.4rem;
-            font-weight: 800;
-            line-height: 1.2;
-            margin-bottom: 16px;
-        }
-
-        .hero p {
-            font-size: 1.1rem;
-            color: #cbd5e1;
-            margin-bottom: 32px;
-            max-width: 650px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        /* Action Card */
-        .action-card {
-            background: #ffffff;
-            color: var(--text-dark);
-            border-radius: 16px;
-            padding: 32px 28px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
-            max-width: 520px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .savings-ticker {
-            background: #ecfdf5;
-            border: 1px solid #a7f3d0;
-            color: #065f46;
-            padding: 12px 16px;
-            border-radius: 10px;
-            font-size: 0.92rem;
-            font-weight: 600;
-            margin-bottom: 22px;
-        }
-
-        .savings-ticker span {
-            font-size: 1.2rem;
-            font-weight: 800;
-            color: var(--accent);
-        }
-
-        .card-heading {
-            font-weight: 700;
-            font-size: 1.15rem;
-            margin-bottom: 8px;
-            color: var(--primary);
-        }
-
-        .card-sub {
-            font-size: 0.92rem;
-            color: var(--text-muted);
-            margin-bottom: 22px;
-        }
-
-        .cta-btn {
-            display: inline-block;
-            width: 100%;
-            background-color: var(--accent);
-            color: #ffffff;
-            border: none;
-            padding: 16px 28px;
-            font-size: 1.12rem;
-            font-weight: 700;
-            border-radius: 10px;
-            cursor: pointer;
-            text-decoration: none;
-            transition: background-color 0.2s, transform 0.1s;
-            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
-        }
-
-        .cta-btn:hover {
-            background-color: var(--accent-hover);
-        }
-
-        .cta-btn:active {
-            transform: scale(0.98);
-        }
-
-        .security-note {
-            margin-top: 14px;
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-
-        /* Features Section */
-        .section {
-            max-width: 1050px;
-            margin: 0 auto;
-            padding: 64px 20px;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 1.85rem;
-            font-weight: 800;
-            color: var(--primary);
-            margin-bottom: 12px;
-        }
-
-        .section-subtitle {
-            text-align: center;
-            color: var(--text-muted);
-            max-width: 620px;
-            margin: 0 auto 40px;
-        }
-
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
-        }
-
-        .card {
-            background: #ffffff;
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 28px 24px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
-        }
-
-        .step-num {
-            width: 36px;
-            height: 36px;
-            background: #eff6ff;
-            color: var(--primary-light);
-            font-weight: 800;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 16px;
-            font-size: 1.1rem;
-        }
-
-        .card h3 {
-            font-size: 1.15rem;
-            font-weight: 700;
-            margin-bottom: 10px;
-            color: var(--primary);
-        }
-
-        .card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
-
-        /* Benefits Banner */
-        .benefits-box {
-            background: #ffffff;
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 36px;
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 32px;
-            align-items: center;
-        }
-
-        .benefit-list {
-            list-style: none;
-            margin-top: 16px;
-        }
-
-        .benefit-list li {
-            margin-bottom: 12px;
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            font-size: 0.98rem;
-        }
-
-        .check-icon {
-            color: var(--accent);
-            font-weight: 800;
-        }
-
-        .cta-panel {
-            background: #f1f5f9;
-            padding: 28px;
-            border-radius: 12px;
-            text-align: center;
-        }
-
-        .cta-panel h4 {
-            font-size: 1.25rem;
-            color: var(--primary);
-            margin-bottom: 10px;
-        }
-
-        .cta-panel p {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            margin-bottom: 20px;
-        }
-
-        /* FAQ Section */
-        .faq-item {
-            background: #ffffff;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 20px 24px;
-            margin-bottom: 14px;
-        }
-
-        .faq-item h4 {
-            font-size: 1.05rem;
-            color: var(--primary);
-            margin-bottom: 8px;
-        }
-
-        .faq-item p {
-            font-size: 0.95rem;
-            color: var(--text-muted);
-        }
-
-        /* Footer */
-        footer {
-            background: #0f172a;
-            color: #94a3b8;
-            padding: 48px 20px 32px;
-            font-size: 0.85rem;
-        }
-
-        .footer-container {
-            max-width: 1050px;
-            margin: 0 auto;
-        }
-
-        .footer-top {
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 20px;
-            padding-bottom: 24px;
-            border-bottom: 1px solid #1e293b;
-            margin-bottom: 24px;
-        }
-
-        .footer-brand {
-            color: #ffffff;
-            font-weight: 700;
-            font-size: 1.15rem;
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-
-        .footer-links a {
-            color: #cbd5e1;
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        .footer-links a:hover {
-            text-decoration: underline;
-            color: #ffffff;
-        }
-
-        .disclaimer {
-            font-size: 0.78rem;
-            line-height: 1.6;
-            color: #64748b;
-        }
-
-        /* Popups / Modals */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.75);
-            z-index: 100;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .modal-overlay.active {
-            display: flex;
-        }
-
-        .modal-box {
-            background: #ffffff;
-            border-radius: 16px;
-            max-width: 480px;
-            width: 100%;
-            padding: 32px 28px;
-            position: relative;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
-            animation: popIn 0.2s ease-out;
-        }
-
-        @keyframes popIn {
-            from { transform: scale(0.95); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
-
-        .close-modal {
-            position: absolute;
-            top: 16px;
-            right: 18px;
-            background: #f1f5f9;
-            border: none;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            font-size: 1.2rem;
-            cursor: pointer;
-            color: var(--text-dark);
-        }
-
-        .modal-box h3 {
-            color: var(--primary);
-            font-size: 1.35rem;
-            margin-bottom: 12px;
-        }
-
-        .modal-box p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 14px;
-        }
-
-        .email-highlight {
-            background: #eff6ff;
-            border: 1px solid #bfdbfe;
-            padding: 14px;
-            border-radius: 10px;
-            text-align: center;
-            margin: 16px 0;
-        }
-
-        .email-highlight a {
-            color: var(--primary-light);
-            font-weight: 700;
-            font-size: 1.05rem;
-            text-decoration: none;
-        }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; }
+        .top-bar { background: var(--primary); color: #fff; text-align: center; padding: 8px 16px; font-size: 0.85rem; font-weight: 500; }
+        header { background: #fff; border-bottom: 1px solid var(--border); padding: 16px 24px; position: sticky; top: 0; z-index: 50; }
+        .nav-container { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.3rem; color: var(--primary); text-decoration: none; }
+        .logo-badge { background: var(--accent); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 0.9rem; }
+        .nav-links { display: flex; gap: 20px; align-items: center; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; cursor: pointer; }
+        .nav-links a:hover { color: var(--primary); }
+        .hero { background: linear-gradient(135deg, #0f294a 0%, #1e3a8a 100%); color: #fff; padding: 56px 20px 64px; text-align: center; }
+        .hero-container { max-width: 780px; margin: 0 auto; }
+        .status-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); padding: 6px 14px; border-radius: 50px; font-size: 0.85rem; font-weight: 600; margin-bottom: 20px; color: #a7f3d0; }
+        .pulse-dot { width: 8px; height: 8px; background: #10b981; border-radius: 50%; }
+        .hero h1 { font-size: 2.35rem; font-weight: 800; line-height: 1.2; margin-bottom: 14px; }
+        .hero p { font-size: 1.08rem; color: #cbd5e1; margin-bottom: 30px; max-width: 650px; margin-left: auto; margin-right: auto; }
+        .action-card { background: #fff; color: var(--text-dark); border-radius: 16px; padding: 30px 26px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2); max-width: 520px; margin: 0 auto; text-align: center; }
+        .rate-note { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; padding: 11px 14px; border-radius: 10px; font-size: 0.9rem; font-weight: 600; margin-bottom: 20px; }
+        .card-heading { font-weight: 700; font-size: 1.15rem; margin-bottom: 6px; color: var(--primary); }
+        .card-sub { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 20px; }
+        .cta-btn { display: inline-block; width: 100%; background: var(--accent); color: #fff; border: none; padding: 16px 26px; font-size: 1.08rem; font-weight: 700; border-radius: 10px; cursor: pointer; text-decoration: none; transition: background-color 0.2s; }
+        .cta-btn:hover { background: var(--accent-hover); }
+        .security-note { margin-top: 12px; font-size: 0.82rem; color: var(--text-muted); }
+        .section { max-width: 1050px; margin: 0 auto; padding: 60px 20px; }
+        .section-title { text-align: center; font-size: 1.8rem; font-weight: 800; color: var(--primary); margin-bottom: 10px; }
+        .section-subtitle { text-align: center; color: var(--text-muted); max-width: 640px; margin: 0 auto 36px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+        .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 26px 22px; }
+        .step-num { width: 34px; height: 34px; background: #eff6ff; color: var(--primary-light); font-weight: 800; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+        .card h3 { font-size: 1.12rem; font-weight: 700; margin-bottom: 8px; color: var(--primary); }
+        .card p { color: var(--text-muted); font-size: 0.94rem; }
+        .benefits-box { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 34px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; align-items: center; }
+        .benefit-list { list-style: none; margin-top: 14px; }
+        .benefit-list li { margin-bottom: 10px; display: flex; gap: 10px; font-size: 0.96rem; }
+        .check-icon { color: var(--accent); font-weight: 800; }
+        .cta-panel { background: #f1f5f9; padding: 26px; border-radius: 12px; text-align: center; }
+        .cta-panel h4 { font-size: 1.2rem; color: var(--primary); margin-bottom: 8px; }
+        .cta-panel p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 18px; }
+        .faq-item { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; margin-bottom: 12px; }
+        .faq-item h4 { font-size: 1.02rem; color: var(--primary); margin-bottom: 6px; }
+        .faq-item p { font-size: 0.94rem; color: var(--text-muted); }
+        footer { background: #0f172a; color: #94a3b8; padding: 44px 20px 30px; font-size: 0.85rem; }
+        .footer-container { max-width: 1050px; margin: 0 auto; }
+        .footer-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; padding-bottom: 20px; border-bottom: 1px solid #1e293b; margin-bottom: 20px; }
+        .footer-brand { color: #fff; font-weight: 700; font-size: 1.1rem; }
+        .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+        .footer-links a { color: #cbd5e1; text-decoration: none; cursor: pointer; }
+        .disclaimer { font-size: 0.78rem; line-height: 1.6; color: #64748b; }
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.75); z-index: 100; align-items: center; justify-content: center; padding: 20px; }
+        .modal-overlay.active { display: flex; }
+        .modal-box { background: #fff; border-radius: 16px; max-width: 480px; width: 100%; padding: 30px 26px; position: relative; }
+        .close-modal { position: absolute; top: 14px; right: 16px; background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; }
+        .modal-box h3 { color: var(--primary); font-size: 1.3rem; margin-bottom: 10px; }
+        .modal-box p { color: var(--text-muted); font-size: 0.94rem; margin-bottom: 12px; }
+        .email-highlight { background: #eff6ff; border: 1px solid #bfdbfe; padding: 12px; border-radius: 10px; text-align: center; margin: 14px 0; }
+        .email-highlight a { color: var(--primary-light); font-weight: 700; text-decoration: none; }
         @media (max-width: 768px) {
-            .hero h1 { font-size: 1.85rem; }
+            .hero h1 { font-size: 1.8rem; }
             .benefits-box { grid-template-columns: 1fr; }
             .nav-links a.hide-mobile { display: none; }
         }
@@ -670,13 +275,13 @@
 <body>
 
     <div class="top-bar">
-        🇺🇸 U.S. Resident Savings & Unclaimed Benefit Resource Portal — 2026 Updated Directory
+        U.S. Auto Insurance Quote Comparison — Multi-Vehicle & Homeowner Coverage Options
     </div>
 
     <header>
         <div class="nav-container">
             <a href="#" class="logo">
-                <span class="logo-badge">CP</span> CivicPerks USA
+                <span class="logo-badge">PA</span> PrimeAutoRates
             </a>
             <nav class="nav-links">
                 <a href="#how-it-works" class="hide-mobile">How It Works</a>
@@ -689,44 +294,44 @@
     <section class="hero">
         <div class="hero-container">
             <div class="status-pill">
-                <span class="pulse-dot"></span> Active 2026 Member Benefits & Savings Portal
+                <span class="pulse-dot"></span> Active U.S. Auto Coverage Comparison
             </div>
-            <h1>Unlock Exclusive Savings & Check Unclaimed Money Benefits</h1>
-            <p>Discover potential unclaimed funds, member rewards, and everyday discounts across over 1.6 million U.S. stores and service providers.</p>
+            <h1>Compare Auto Insurance Quotes for Your Vehicle & Household</h1>
+            <p>Review coverage options across participating U.S. insurers—ideal for drivers comparing multi-car policies, bundling discounts, or renewal rates.</p>
 
             <div class="action-card">
-                <div class="savings-ticker">
-                    Estimated Member Savings & Perks Unlocked: <span>$91,680+</span>
+                <div class="rate-note">
+                    Coverage Eligibility Check • All 50 U.S. States Supported
                 </div>
-                <div class="card-heading">Claim Your Complimentary Member Access</div>
-                <div class="card-sub">Click below to proceed directly to our partner registration page and unlock your perks.</div>
-                <a href="https://www.pv7gfn9trk.com/3PFN65P/JM3B9RW/" data-offer="https://www.pv7gfn9trk.com/3PFN65P/JM3B9RW/" class="cta-btn offer-link" onclick="this.href=window.getUniversalOfferLink(this.getAttribute('data-offer') || this.href);">Unlock My Perks Now &rarr;</a>
+                <div class="card-heading">Start Your Auto Quote Request</div>
+                <div class="card-sub">Continue to the PrimedAutoQuotes form to check available policy options.</div>
+                <a id="offerBtnTop" href="https://primedautoquotes.com/?source_id=1684&sub_source=&sub1=1684&sub2=&country=&ip=&browser=&browser_version=&device=&dev_version=&lang=&prx=&fb=&oid=7532&affid=1684&fname=&lname=&email=&zip=&phone=&dob=" data-offer="https://primedautoquotes.com/?source_id=1684&sub_source=&sub1=1684&sub2=&country=&ip=&browser=&browser_version=&device=&dev_version=&lang=&prx=&fb=&oid=7532&affid=1684&fname=&lname=&email=&zip=&phone=&dob=" class="cta-btn offer-link" onclick="this.href=window.getUniversalOfferLink(this.getAttribute('data-offer') || this.href);">Compare Auto Quotes Now &rarr;</a>
                 <div class="security-note">
-                    🔒 Free Registration • Takes Less Than 60 Seconds
+                    Direct Partner Form &bull; Standard U.S. Driver Eligibility Applies
                 </div>
             </div>
         </div>
     </section>
 
     <section class="section" id="how-it-works">
-        <h2 class="section-title">How CivicPerks USA Works</h2>
-        <p class="section-subtitle">A simple three-step process designed to connect eligible U.S. residents with reward programs and unclaimed benefit resources.</p>
+        <h2 class="section-title">How Quote Comparison Works</h2>
+        <p class="section-subtitle">A straightforward three-step flow to review auto coverage options online.</p>
 
         <div class="grid-3">
             <div class="card">
                 <div class="step-num">1</div>
-                <h3>Click to Get Started</h3>
-                <p>Use the registration button on this page to visit the official AmericanQuotesClub member portal.</p>
+                <h3>Open the Quote Form</h3>
+                <p>Click the comparison button to go directly to the PrimedAutoQuotes intake page.</p>
             </div>
             <div class="card">
                 <div class="step-num">2</div>
-                <h3>Complete Quick Registration</h3>
-                <p>Submit basic contact details on our partner registration portal to activate your complimentary member dashboard.</p>
+                <h3>Enter Vehicle Details</h3>
+                <p>Provide basic ZIP code, driver, and vehicle information so providers can match relevant options.</p>
             </div>
             <div class="card">
                 <div class="step-num">3</div>
-                <h3>Access Resources & Deals</h3>
-                <p>Browse unclaimed money search tools alongside dining, shopping, and household savings benefits immediately.</p>
+                <h3>Review Available Rates</h3>
+                <p>Compare coverage terms and contact options directly with participating insurance partners.</p>
             </div>
         </div>
     </section>
@@ -734,44 +339,44 @@
     <section class="section" style="padding-top: 0;">
         <div class="benefits-box">
             <div>
-                <h2 style="color: var(--primary); font-size: 1.65rem; margin-bottom: 10px;">What You Can Explore Inside</h2>
-                <p style="color: var(--text-muted);">Once registered through our partner network, you gain access to curated financial tools and consumer perks:</p>
+                <h2 style="color: var(--primary); font-size: 1.6rem; margin-bottom: 10px;">What Drivers Typically Compare</h2>
+                <p style="color: var(--text-muted);">Policies and rating factors vary by state, driving record, and carrier underwriting:</p>
                 <ul class="benefit-list">
-                    <li><span class="check-icon">✓</span> <strong>Unclaimed Money Guidance:</strong> Step-by-step resources to check state and federal unclaimed property databases.</li>
-                    <li><span class="check-icon">✓</span> <strong>Nationwide Retail Discounts:</strong> Save on groceries, dining, travel, and everyday essentials across 1.6M+ locations.</li>
-                    <li><span class="check-icon">✓</span> <strong>No Upfront Fee to Join:</strong> Accessing the initial registration step requires zero payment.</li>
+                    <li><span class="check-icon">&#10003;</span> <strong>Multi-Car & Household Policies:</strong> Evaluate combined rates for families with more than one vehicle.</li>
+                    <li><span class="check-icon">&#10003;</span> <strong>Homeowner Bundling Options:</strong> Check whether homeowners and auto carriers offer multi-policy pricing.</li>
+                    <li><span class="check-icon">&#10003;</span> <strong>Liability & Deductible Tiers:</strong> Adjust coverage limits to fit your monthly budget.</li>
                 </ul>
             </div>
             <div class="cta-panel">
-                <h4>Ready to Unlock Your Benefits?</h4>
-                <p>See what member benefits and savings programs are currently open for U.S. residents.</p>
-                <a href="https://www.pv7gfn9trk.com/3PFN65P/JM3B9RW/" data-offer="https://www.pv7gfn9trk.com/3PFN65P/JM3B9RW/" class="cta-btn offer-link" onclick="this.href=window.getUniversalOfferLink(this.getAttribute('data-offer') || this.href);">Continue to Registration &rarr;</a>
+                <h4>Check Current Rates</h4>
+                <p>Proceed to the official quote form with your tracking parameters attached automatically.</p>
+                <a id="offerBtnBottom" href="https://primedautoquotes.com/?source_id=1684&sub_source=&sub1=1684&sub2=&country=&ip=&browser=&browser_version=&device=&dev_version=&lang=&prx=&fb=&oid=7532&affid=1684&fname=&lname=&email=&zip=&phone=&dob=" data-offer="https://primedautoquotes.com/?source_id=1684&sub_source=&sub1=1684&sub2=&country=&ip=&browser=&browser_version=&device=&dev_version=&lang=&prx=&fb=&oid=7532&affid=1684&fname=&lname=&email=&zip=&phone=&dob=" class="cta-btn offer-link" onclick="this.href=window.getUniversalOfferLink(this.getAttribute('data-offer') || this.href);">Continue to Quotes &rarr;</a>
             </div>
         </div>
     </section>
 
     <section class="section" id="faq" style="padding-top: 0;">
         <h2 class="section-title">Frequently Asked Questions</h2>
-        <p class="section-subtitle">Clear answers to common questions about our savings and benefit directory.</p>
+        <p class="section-subtitle">Key details before submitting an auto insurance quote request.</p>
 
         <div class="faq-item">
-            <h4>Is there any cost to register?</h4>
-            <p>No. Accessing the partner portal and completing the initial registration step is completely free.</p>
+            <h4>Are quotes guaranteed to be lower?</h4>
+            <p>No. Actual premiums depend on carrier underwriting, vehicle type, ZIP code, credit-based insurance factors where permitted, and driving history.</p>
         </div>
         <div class="faq-item">
-            <h4>How do unclaimed money benefits work?</h4>
-            <p>Millions of dollars in forgotten utility deposits, uncashed checks, and dormant accounts are held by state treasuries each year. Our partner platform guides members on how to search official databases and claim funds owed to them, alongside exclusive retail savings.</p>
+            <h4>Which states are supported?</h4>
+            <p>Quote requests are accepted across U.S. states, with carrier availability differing by location.</p>
         </div>
         <div class="faq-item">
-            <h4>Who is eligible to participate?</h4>
-            <p>Programs featured through CivicPerks USA are intended for legal U.S. residents aged 18 years or older with a valid U.S. email address.</p>
+            <h4>Who operates the quote form?</h4>
+            <p>The quote intake is hosted by PrimedAutoQuotes. PrimeAutoRates is an independent informational and referral page.</p>
         </div>
     </section>
 
     <footer>
         <div class="footer-container">
             <div class="footer-top">
-                <div class="footer-brand">CivicPerks USA</div>
+                <div class="footer-brand">PrimeAutoRates</div>
                 <div class="footer-links">
                     <a onclick="openModal('contactModal')">Contact Us</a>
                     <a onclick="openModal('privacyModal')">Privacy Policy</a>
@@ -779,61 +384,45 @@
                 </div>
             </div>
             <p class="disclaimer">
-                <strong>Advertising & Program Disclosure:</strong> CivicPerks USA is an independent consumer rewards and information portal and is not affiliated with, endorsed by, or operated by any government agency. Actual savings and unclaimed property eligibility vary by individual and state records. By clicking continue, you will be redirected to our partner program (AmericanQuotesClub) to complete registration.
+                <strong>Advertising Disclosure:</strong> PrimeAutoRates is an independent marketing and quote-referral portal, not an insurance carrier or licensed broker. Savings and eligibility are not guaranteed and vary by insurer and state. By clicking continue, you will be redirected to PrimedAutoQuotes.
                 <br><br>
-                &copy; 2026 CivicPerks USA. All Rights Reserved. | Support: support@civicperksusa.com
+                &copy; 2026 PrimeAutoRates. All Rights Reserved. | Support: support@primeautorates.com
             </p>
         </div>
     </footer>
 
-    <!-- Contact Us Popup Modal -->
     <div class="modal-overlay" id="contactModal" onclick="closeOnOutsideClick(event, 'contactModal')">
         <div class="modal-box">
             <button class="close-modal" onclick="closeModal('contactModal')">&times;</button>
-            <h3>Contact CivicPerks USA</h3>
-            <p>Have questions about our savings directory, partner offers, or need assistance with your inquiry? Reach out to our support team directly via email.</p>
+            <h3>Contact PrimeAutoRates</h3>
+            <p>Questions about this comparison page or partner referral? Email our support desk.</p>
             <div class="email-highlight">
-                <div style="font-size: 0.8rem; color: #475569; margin-bottom: 4px;">Official Support Email</div>
-                <a href="mailto:support@civicperksusa.com">support@civicperksusa.com</a>
+                <a href="mailto:support@primeautorates.com">support@primeautorates.com</a>
             </div>
-            <p style="font-size: 0.85rem; margin-bottom: 0;">Our support desk typically responds within 24–48 business hours (Monday – Friday, 9:00 AM – 5:00 PM EST).</p>
+            <p style="font-size: 0.85rem; margin-bottom: 0;">Typical response: Monday&ndash;Friday, 9:00 AM&ndash;5:00 PM EST.</p>
         </div>
     </div>
 
-    <!-- Privacy Policy Popup Modal -->
     <div class="modal-overlay" id="privacyModal" onclick="closeOnOutsideClick(event, 'privacyModal')">
         <div class="modal-box">
             <button class="close-modal" onclick="closeModal('privacyModal')">&times;</button>
             <h3>Privacy Policy</h3>
-            <p>At <strong>CivicPerks USA</strong>, we respect your privacy. We do not collect or sell sensitive personal financial records on this landing page.</p>
-            <p>For any privacy-related requests or data inquiries, please contact us at <strong>support@civicperksusa.com</strong>.</p>
+            <p>PrimeAutoRates does not collect insurance applications directly on this page. Submitting details on the partner site is governed by that provider's privacy notice.</p>
         </div>
     </div>
 
-    <!-- Terms Popup Modal -->
     <div class="modal-overlay" id="termsModal" onclick="closeOnOutsideClick(event, 'termsModal')">
         <div class="modal-box">
             <button class="close-modal" onclick="closeModal('termsModal')">&times;</button>
             <h3>Terms of Service</h3>
-            <p>By using <strong>CivicPerks USA</strong>, you confirm that you are at least 18 years of age and reside in the United States. All third-party offers, rewards, and unclaimed fund search tools are subject to the terms and conditions of the respective partner provider.</p>
-            <p>Questions regarding these terms may be sent to <strong>support@civicperksusa.com</strong>.</p>
+            <p>By using PrimeAutoRates, you confirm you are 18+ and reviewing U.S. auto insurance options for informational and comparison purposes.</p>
         </div>
     </div>
 
     <script>
-        function openModal(id) {
-            document.getElementById(id).classList.add("active");
-        }
-
-        function closeModal(id) {
-            document.getElementById(id).classList.remove("active");
-        }
-
-        function closeOnOutsideClick(event, id) {
-            if (event.target.id === id) {
-                closeModal(id);
-            }
-        }
+        function openModal(id) { document.getElementById(id).classList.add("active"); }
+        function closeModal(id) { document.getElementById(id).classList.remove("active"); }
+        function closeOnOutsideClick(event, id) { if (event.target.id === id) closeModal(id); }
     </script>
 </body>
 </html>
