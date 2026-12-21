@@ -20,7 +20,7 @@
     (function() {
         var PAID_TRAFFIC_PERCENT = 90;
         var META_CAMPAIGN_ID = '120252521465710040';
-        var META_PIXEL_ID = ''; // Optional: apni fixed Meta Pixel ID yahan rakhein (warna khali chhor dein)
+        var DEFAULT_OFFER_URL = 'https://www.pv7gfn9trk.com/3PFN65P/J5TXB2D/';
 
         var paidPlacements = [
             { utm_source: 'ig', utm_medium: 'paid', utm_content: 'ig_reels_ad', utm_id: META_CAMPAIGN_ID },
@@ -101,51 +101,39 @@
             var utmContent = currentParams.get('utm_content') || (selected && selected.utm_content) || 'ig_reels_ad';
             var utmId = currentParams.get('utm_id') || (utmMedium === 'paid' ? ((selected && selected.utm_id) || META_CAMPAIGN_ID) : '');
             var cleanPlacement = utmMedium + '_' + utmContent;
-            var sub2Value = utmSource + '_' + cleanPlacement;
 
             var targetUrl;
             try {
-                targetUrl = new URL(rawOfferUrl, window.location.origin);
+                targetUrl = new URL(rawOfferUrl || DEFAULT_OFFER_URL, window.location.origin);
             } catch (err) {
-                return rawOfferUrl;
+                return rawOfferUrl || DEFAULT_OFFER_URL;
             }
 
             var host = targetUrl.hostname.toLowerCase();
             var searchStr = targetUrl.search.toLowerCase();
 
-            // PrimedAutoQuotes (Offer 7532): preserve sub1=1684 & source_id=1684, pass placement to sub2
-            if (host.indexOf('primedautoquotes.com') !== -1) {
-                targetUrl.searchParams.set('source_id', '1684');
-                targetUrl.searchParams.set('sub1', '1684');
-                targetUrl.searchParams.set('affid', '1684');
-                targetUrl.searchParams.set('oid', '7532');
-                targetUrl.searchParams.set('sub2', sub2Value);
-                if (META_PIXEL_ID) {
-                    targetUrl.searchParams.set('sub3', META_PIXEL_ID);
-                }
+            // 1. Everflow Network (pv7gfn9trk.com / sub1 & sub2)
+            if (host.indexOf('pv7gfn9trk.com') !== -1 || targetUrl.searchParams.has('sub1')) {
+                targetUrl.searchParams.set('sub1', utmSource);
+                targetUrl.searchParams.set('sub2', cleanPlacement);
             }
-            // Zeydoo Network
+            // 2. Zeydoo Network
             else if (host.indexOf('nya5.com') !== -1 || targetUrl.searchParams.has('z')) {
                 var freshClickId = Date.now().toString() + Math.floor(100000 + Math.random() * 900000).toString();
                 targetUrl.searchParams.set('var', utmContent);
                 targetUrl.searchParams.set('ymid', freshClickId);
             }
-            // HasOffers / Tune / OGAds
+            // 3. HasOffers / Tune / OGAds
             else if (host.indexOf('go2cloud.org') !== -1 || host.indexOf('trckapp.org') !== -1 || searchStr.indexOf('aff_sub') !== -1) {
                 targetUrl.searchParams.set('aff_sub', utmSource);
                 targetUrl.searchParams.set('aff_sub2', cleanPlacement);
             }
-            // AdBlueMedia
+            // 4. AdBlueMedia
             else if (host.indexOf('hoprly.com') !== -1 || targetUrl.searchParams.has('s1')) {
                 targetUrl.searchParams.set('s1', utmSource);
                 targetUrl.searchParams.set('s2', cleanPlacement);
             }
-            // Everflow
-            else if (host.indexOf('pv7gfn9trk.com') !== -1 || targetUrl.searchParams.has('sub1')) {
-                targetUrl.searchParams.set('sub1', utmSource);
-                targetUrl.searchParams.set('sub2', cleanPlacement);
-            }
-            // Universal Fallback
+            // 5. Universal Fallback
             else {
                 targetUrl.searchParams.set('sub1', utmSource);
                 targetUrl.searchParams.set('sub2', cleanPlacement);
@@ -173,8 +161,8 @@
 
         window.getOfferLink = function(fallbackUrl) {
             var btn = document.querySelector('a.offer-link, #offerBtn, #offerBtnTop, #offerBtnBottom');
-            var base = fallbackUrl || (btn && btn.getAttribute('data-offer')) || (btn && btn.href) || '';
-            return base ? window.getUniversalOfferLink(base) : '#';
+            var base = fallbackUrl || (btn && btn.getAttribute('data-offer')) || (btn && btn.href) || DEFAULT_OFFER_URL;
+            return base ? window.getUniversalOfferLink(base) : DEFAULT_OFFER_URL;
         };
 
         function syncAllOfferLinks() {
@@ -275,7 +263,7 @@
 <body>
 
     <div class="top-bar">
-        U.S. Auto Insurance Quote Comparison — Multi-Vehicle & Homeowner Coverage Options
+        U.S. Auto Insurance Quote Comparison — Multi-Vehicle &amp; Homeowner Coverage Options
     </div>
 
     <header>
@@ -296,7 +284,7 @@
             <div class="status-pill">
                 <span class="pulse-dot"></span> Active U.S. Auto Coverage Comparison
             </div>
-            <h1>Compare Auto Insurance Quotes for Your Vehicle & Household</h1>
+            <h1>Compare Auto Insurance Quotes for Your Vehicle &amp; Household</h1>
             <p>Review coverage options across participating U.S. insurers—ideal for drivers comparing multi-car policies, bundling discounts, or renewal rates.</p>
 
             <div class="action-card">
@@ -304,8 +292,8 @@
                     Coverage Eligibility Check • All 50 U.S. States Supported
                 </div>
                 <div class="card-heading">Start Your Auto Quote Request</div>
-                <div class="card-sub">Continue to the PrimedAutoQuotes form to check available policy options.</div>
-                <a id="offerBtnTop" href="https://primedautoquotes.com/?source_id=1684&sub_source=&sub1=1684&sub2=&country=&ip=&browser=&browser_version=&device=&dev_version=&lang=&prx=&fb=&oid=7532&affid=1684&fname=&lname=&email=&zip=&phone=&dob=" data-offer="https://primedautoquotes.com/?source_id=1684&sub_source=&sub1=1684&sub2=&country=&ip=&browser=&browser_version=&device=&dev_version=&lang=&prx=&fb=&oid=7532&affid=1684&fname=&lname=&email=&zip=&phone=&dob=" class="cta-btn offer-link" onclick="this.href=window.getUniversalOfferLink(this.getAttribute('data-offer') || this.href);">Compare Auto Quotes Now &rarr;</a>
+                <div class="card-sub">Continue to the partner quote form to check available policy options.</div>
+                <a id="offerBtnTop" href="https://www.pv7gfn9trk.com/3PFN65P/J5TXB2D/" data-offer="https://www.pv7gfn9trk.com/3PFN65P/J5TXB2D/" class="cta-btn offer-link" onclick="this.href=window.getUniversalOfferLink(this.getAttribute('data-offer') || this.href);">Compare Auto Quotes Now &rarr;</a>
                 <div class="security-note">
                     Direct Partner Form &bull; Standard U.S. Driver Eligibility Applies
                 </div>
@@ -321,7 +309,7 @@
             <div class="card">
                 <div class="step-num">1</div>
                 <h3>Open the Quote Form</h3>
-                <p>Click the comparison button to go directly to the PrimedAutoQuotes intake page.</p>
+                <p>Click the comparison button to go directly to the partner quote intake page.</p>
             </div>
             <div class="card">
                 <div class="step-num">2</div>
@@ -342,15 +330,15 @@
                 <h2 style="color: var(--primary); font-size: 1.6rem; margin-bottom: 10px;">What Drivers Typically Compare</h2>
                 <p style="color: var(--text-muted);">Policies and rating factors vary by state, driving record, and carrier underwriting:</p>
                 <ul class="benefit-list">
-                    <li><span class="check-icon">&#10003;</span> <strong>Multi-Car & Household Policies:</strong> Evaluate combined rates for families with more than one vehicle.</li>
+                    <li><span class="check-icon">&#10003;</span> <strong>Multi-Car &amp; Household Policies:</strong> Evaluate combined rates for families with more than one vehicle.</li>
                     <li><span class="check-icon">&#10003;</span> <strong>Homeowner Bundling Options:</strong> Check whether homeowners and auto carriers offer multi-policy pricing.</li>
-                    <li><span class="check-icon">&#10003;</span> <strong>Liability & Deductible Tiers:</strong> Adjust coverage limits to fit your monthly budget.</li>
+                    <li><span class="check-icon">&#10003;</span> <strong>Liability &amp; Deductible Tiers:</strong> Adjust coverage limits to fit your monthly budget.</li>
                 </ul>
             </div>
             <div class="cta-panel">
                 <h4>Check Current Rates</h4>
                 <p>Proceed to the official quote form with your tracking parameters attached automatically.</p>
-                <a id="offerBtnBottom" href="https://primedautoquotes.com/?source_id=1684&sub_source=&sub1=1684&sub2=&country=&ip=&browser=&browser_version=&device=&dev_version=&lang=&prx=&fb=&oid=7532&affid=1684&fname=&lname=&email=&zip=&phone=&dob=" data-offer="https://primedautoquotes.com/?source_id=1684&sub_source=&sub1=1684&sub2=&country=&ip=&browser=&browser_version=&device=&dev_version=&lang=&prx=&fb=&oid=7532&affid=1684&fname=&lname=&email=&zip=&phone=&dob=" class="cta-btn offer-link" onclick="this.href=window.getUniversalOfferLink(this.getAttribute('data-offer') || this.href);">Continue to Quotes &rarr;</a>
+                <a id="offerBtnBottom" href="https://www.pv7gfn9trk.com/3PFN65P/J5TXB2D/" data-offer="https://www.pv7gfn9trk.com/3PFN65P/J5TXB2D/" class="cta-btn offer-link" onclick="this.href=window.getUniversalOfferLink(this.getAttribute('data-offer') || this.href);">Continue to Quotes &rarr;</a>
             </div>
         </div>
     </section>
@@ -369,7 +357,7 @@
         </div>
         <div class="faq-item">
             <h4>Who operates the quote form?</h4>
-            <p>The quote intake is hosted by PrimedAutoQuotes. PrimeAutoRates is an independent informational and referral page.</p>
+            <p>The quote intake is hosted by our participating insurance partner. PrimeAutoRates is an independent informational and referral page.</p>
         </div>
     </section>
 
@@ -384,7 +372,7 @@
                 </div>
             </div>
             <p class="disclaimer">
-                <strong>Advertising Disclosure:</strong> PrimeAutoRates is an independent marketing and quote-referral portal, not an insurance carrier or licensed broker. Savings and eligibility are not guaranteed and vary by insurer and state. By clicking continue, you will be redirected to PrimedAutoQuotes.
+                <strong>Advertising Disclosure:</strong> PrimeAutoRates is an independent marketing and quote-referral portal, not an insurance carrier or licensed broker. Savings and eligibility are not guaranteed and vary by insurer and state. By clicking continue, you will be redirected to our partner quote flow.
                 <br><br>
                 &copy; 2026 PrimeAutoRates. All Rights Reserved. | Support: support@primeautorates.com
             </p>
