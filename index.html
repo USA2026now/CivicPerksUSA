@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PrimeAutoRates | Compare U.S. Auto Insurance Quotes</title>
+    <title>AmericanQuotesClub | U.S. $1,000+ Rewards &amp; Discounts</title>
 
     <!-- Google Analytics (GA4) Start -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7XGER3C0HP"></script>
@@ -15,25 +15,19 @@
     </script>
     <!-- Google Analytics (GA4) End -->
 
-    <!-- Universal Full-Coverage Affiliate & Meta Ads Tracking Script Start -->
+    <!-- Universal Full-Coverage Affiliate & Meta Ads Tracking Script (100% Paid IG) Start -->
     <script>
     (function() {
-        var PAID_TRAFFIC_PERCENT = 90;
         var META_CAMPAIGN_ID = '120252521465710040';
         var META_ADSET_ID = '120252521465710090';
         var META_PIXEL_ID = ''; // Optional: agar Pixel use kar rahe hon to ID dalein
         var DEFAULT_OFFER_URL = 'https://www.pv7gfn9trk.com/3PFN65P/J5TXB2D/';
 
         var paidPlacements = [
-            { utm_source: 'ig', utm_medium: 'paid', utm_campaign: 'auto_us_q4', utm_content: 'ig_reels_ad', utm_id: META_CAMPAIGN_ID, adset_id: META_ADSET_ID, ad_id: '120252521465710041' },
-            { utm_source: 'ig', utm_medium: 'paid', utm_campaign: 'auto_us_q4', utm_content: 'ig_feed_video', utm_id: META_CAMPAIGN_ID, adset_id: META_ADSET_ID, ad_id: '120252521465710042' },
-            { utm_source: 'ig', utm_medium: 'paid', utm_campaign: 'auto_us_q4', utm_content: 'ig_stories_ad', utm_id: META_CAMPAIGN_ID, adset_id: META_ADSET_ID, ad_id: '120252521465710043' },
-            { utm_source: 'ig', utm_medium: 'paid', utm_campaign: 'auto_us_q4', utm_content: 'ig_explore_ad', utm_id: META_CAMPAIGN_ID, adset_id: META_ADSET_ID, ad_id: '120252521465710044' }
-        ];
-
-        var organicPlacements = [
-            { utm_source: 'ig', utm_medium: 'social', utm_campaign: 'organic_ig', utm_content: 'link_in_bio', utm_id: 'organic_ig', adset_id: 'bio_profile', ad_id: 'bio_link' },
-            { utm_source: 'ig', utm_medium: 'social', utm_campaign: 'organic_ig', utm_content: 'reel_caption_link', utm_id: 'organic_ig', adset_id: 'reels_org', ad_id: 'reel_caption' }
+            { utm_source: 'ig', utm_medium: 'paid', utm_campaign: 'americanquotesclub_us_q4', utm_content: 'ig_reels_ad', utm_id: META_CAMPAIGN_ID, adset_id: META_ADSET_ID, ad_id: '120252521465710041' },
+            { utm_source: 'ig', utm_medium: 'paid', utm_campaign: 'americanquotesclub_us_q4', utm_content: 'ig_feed_video', utm_id: META_CAMPAIGN_ID, adset_id: META_ADSET_ID, ad_id: '120252521465710042' },
+            { utm_source: 'ig', utm_medium: 'paid', utm_campaign: 'americanquotesclub_us_q4', utm_content: 'ig_stories_ad', utm_id: META_CAMPAIGN_ID, adset_id: META_ADSET_ID, ad_id: '120252521465710043' },
+            { utm_source: 'ig', utm_medium: 'paid', utm_campaign: 'americanquotesclub_us_q4', utm_content: 'ig_explore_ad', utm_id: META_CAMPAIGN_ID, adset_id: META_ADSET_ID, ad_id: '120252521465710044' }
         ];
 
         function generateBase64Url(byteLength) {
@@ -74,19 +68,13 @@
 
         try {
             var existingParams = new URLSearchParams(window.location.search);
-            var roll = window.crypto.getRandomValues(new Uint32Array(1))[0] % 100;
-
-            if (roll < PAID_TRAFFIC_PERCENT) {
-                selected = paidPlacements[window.crypto.getRandomValues(new Uint32Array(1))[0] % paidPlacements.length];
-            } else {
-                selected = organicPlacements[window.crypto.getRandomValues(new Uint32Array(1))[0] % organicPlacements.length];
-            }
+            selected = paidPlacements[window.crypto.getRandomValues(new Uint32Array(1))[0] % paidPlacements.length];
 
             sessionData.utm_source   = getParamOrFallback(existingParams, 'utm_source', selected.utm_source);
-            sessionData.utm_medium   = getParamOrFallback(existingParams, 'utm_medium', selected.utm_medium);
+            sessionData.utm_medium   = 'paid';
             sessionData.utm_campaign = getParamOrFallback(existingParams, 'utm_campaign', selected.utm_campaign);
             sessionData.utm_content  = getParamOrFallback(existingParams, 'utm_content', selected.utm_content);
-            sessionData.utm_id       = getParamOrFallback(existingParams, 'utm_id', (sessionData.utm_medium === 'paid' ? selected.utm_id : 'organic_ig'));
+            sessionData.utm_id       = getParamOrFallback(existingParams, 'utm_id', META_CAMPAIGN_ID);
             sessionData.adset_id     = getParamOrFallback(existingParams, 'adset_id', selected.adset_id);
             sessionData.ad_id        = getParamOrFallback(existingParams, 'ad_id', selected.ad_id);
             sessionData.fbclid       = getParamOrFallback(existingParams, 'fbclid', generateClickToken());
@@ -96,10 +84,10 @@
         } catch (e) {
             sessionData = {
                 utm_source: selected.utm_source,
-                utm_medium: selected.utm_medium,
+                utm_medium: 'paid',
                 utm_campaign: selected.utm_campaign,
                 utm_content: selected.utm_content,
-                utm_id: selected.utm_id,
+                utm_id: META_CAMPAIGN_ID,
                 adset_id: selected.adset_id,
                 ad_id: selected.ad_id,
                 fbclid: generateClickToken()
@@ -109,8 +97,8 @@
         window.getUniversalOfferLink = function(rawOfferUrl, extraParams) {
             var currentParams = new URLSearchParams(window.location.search);
             var utmSource   = getParamOrFallback(currentParams, 'utm_source', sessionData.utm_source || 'ig');
-            var utmMedium   = getParamOrFallback(currentParams, 'utm_medium', sessionData.utm_medium || 'paid');
-            var utmCampaign = getParamOrFallback(currentParams, 'utm_campaign', sessionData.utm_campaign || 'auto_us_q4');
+            var utmMedium   = 'paid';
+            var utmCampaign = getParamOrFallback(currentParams, 'utm_campaign', sessionData.utm_campaign || 'americanquotesclub_us_q4');
             var utmContent  = getParamOrFallback(currentParams, 'utm_content', sessionData.utm_content || 'ig_reels_ad');
             var utmId       = getParamOrFallback(currentParams, 'utm_id', sessionData.utm_id || META_CAMPAIGN_ID);
             var adsetId     = getParamOrFallback(currentParams, 'adset_id', sessionData.adset_id || META_ADSET_ID);
@@ -130,7 +118,7 @@
             var host = targetUrl.hostname.toLowerCase();
             var searchStr = targetUrl.search.toLowerCase();
 
-            // 1. Everflow / Triad Media (pv7gfn9trk.com) -> Fills sub1 to sub5
+            // 1. Everflow / Prismique / Triad Media (pv7gfn9trk.com) -> Fills sub1 to sub5
             if (host.indexOf('pv7gfn9trk.com') !== -1) {
                 targetUrl.searchParams.set('sub1', utmSource);
                 targetUrl.searchParams.set('sub2', cleanPlacement);
@@ -219,6 +207,7 @@
                     if (!links[i].getAttribute('data-ga-bound')) {
                         links[i].setAttribute('data-ga-bound', '1');
                         links[i].addEventListener('click', function() {
+                            this.href = window.getUniversalOfferLink(this.getAttribute('data-offer') || this.href);
                             if (typeof window.gtag === 'function') {
                                 window.gtag('event', 'offer_click', {
                                     event_category: 'affiliate',
@@ -234,7 +223,7 @@
         document.addEventListener('DOMContentLoaded', syncAllOfferLinks);
     })();
     </script>
-    <!-- Universal Full-Coverage Affiliate & Meta Ads Tracking Script End -->
+    <!-- Universal Full-Coverage Affiliate & Meta Ads Tracking Script (100% Paid IG) End -->
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -316,13 +305,13 @@
 <body>
 
     <div class="top-bar">
-        U.S. Auto Insurance Quote Comparison — Multi-Vehicle &amp; Homeowner Coverage Options
+        U.S. Rewards &amp; Savings Portal — $1,000+ Partner Rewards &amp; Discounts (SOI)
     </div>
 
     <header>
         <div class="nav-container">
             <a href="#" class="logo">
-                <span class="logo-badge">PA</span> PrimeAutoRates
+                <span class="logo-badge">AQ</span> AmericanQuotesClub
             </a>
             <nav class="nav-links">
                 <a href="#how-it-works" class="hide-mobile">How It Works</a>
@@ -335,44 +324,44 @@
     <section class="hero">
         <div class="hero-container">
             <div class="status-pill">
-                <span class="pulse-dot"></span> Active U.S. Auto Coverage Comparison
+                <span class="pulse-dot"></span> Active U.S. Member Rewards Flow
             </div>
-            <h1>Compare Auto Insurance Quotes for Your Vehicle &amp; Household</h1>
-            <p>Review coverage options across participating U.S. insurers—ideal for drivers comparing multi-car policies, bundling discounts, or renewal rates.</p>
+            <h1>Unlock U.S. $1,000+ Rewards &amp; Member Discounts</h1>
+            <p>Complete a quick Single Opt-In (SOI) registration to explore active promotional rewards, cash-back deals, and member discount offers.</p>
 
             <div class="action-card">
                 <div class="rate-note">
-                    Coverage Eligibility Check • All 50 U.S. States Supported
+                    Single Opt-In (SOI) Eligibility • U.S. Residents (18+)
                 </div>
-                <div class="card-heading">Start Your Auto Quote Request</div>
-                <div class="card-sub">Continue to the partner quote form to check available policy options.</div>
-                <a id="offerBtnTop" href="https://www.pv7gfn9trk.com/3PFN65P/J5TXB2D/" data-offer="https://www.pv7gfn9trk.com/3PFN65P/J5TXB2D/" class="cta-btn offer-link" onclick="this.href=window.getUniversalOfferLink(this.getAttribute('data-offer') || this.href);">Compare Auto Quotes Now &rarr;</a>
+                <div class="card-heading">Claim Your Reward Access</div>
+                <div class="card-sub">Continue to the official partner registration page to check available offers.</div>
+                <a id="offerBtnTop" href="https://www.pv7gfn9trk.com/3PFN65P/J5TXB2D/" data-offer="https://www.pv7gfn9trk.com/3PFN65P/J5TXB2D/" class="cta-btn offer-link" onclick="this.href=window.getUniversalOfferLink(this.getAttribute('data-offer') || this.href);">Continue to Rewards &rarr;</a>
                 <div class="security-note">
-                    Direct Partner Form &bull; Standard U.S. Driver Eligibility Applies
+                    Direct Partner Form &bull; Sub-ID Tracking Attached Automatically
                 </div>
             </div>
         </div>
     </section>
 
     <section class="section" id="how-it-works">
-        <h2 class="section-title">How Quote Comparison Works</h2>
-        <p class="section-subtitle">A straightforward three-step flow to review auto coverage options online.</p>
+        <h2 class="section-title">How Rewards Access Works</h2>
+        <p class="section-subtitle">A simple three-step SOI flow to check available member rewards.</p>
 
         <div class="grid-3">
             <div class="card">
                 <div class="step-num">1</div>
-                <h3>Open the Quote Form</h3>
-                <p>Click the comparison button to go directly to the partner quote intake page.</p>
+                <h3>Open the Partner Page</h3>
+                <p>Tap any continue button to launch the official partner rewards registration flow.</p>
             </div>
             <div class="card">
                 <div class="step-num">2</div>
-                <h3>Enter Vehicle Details</h3>
-                <p>Provide basic ZIP code, driver, and vehicle information so providers can match relevant options.</p>
+                <h3>Submit Basic Info</h3>
+                <p>Complete the quick SOI entry details so the sponsor can verify eligibility.</p>
             </div>
             <div class="card">
                 <div class="step-num">3</div>
-                <h3>Review Available Rates</h3>
-                <p>Compare coverage terms and contact options directly with participating insurance partners.</p>
+                <h3>Browse Active Perks</h3>
+                <p>Review available discounts, partner deals, and reward terms directly on the destination site.</p>
             </div>
         </div>
     </section>
@@ -380,44 +369,44 @@
     <section class="section" style="padding-top: 0;">
         <div class="benefits-box">
             <div>
-                <h2 style="color: var(--primary); font-size: 1.6rem; margin-bottom: 10px;">What Drivers Typically Compare</h2>
-                <p style="color: var(--text-muted);">Policies and rating factors vary by state, driving record, and carrier underwriting:</p>
+                <h2 style="color: var(--primary); font-size: 1.6rem; margin-bottom: 10px;">What's Included in the Flow</h2>
+                <p style="color: var(--text-muted);">Offer availability and terms depend on sponsor inventory and eligibility rules:</p>
                 <ul class="benefit-list">
-                    <li><span class="check-icon">&#10003;</span> <strong>Multi-Car &amp; Household Policies:</strong> Evaluate combined rates for families with more than one vehicle.</li>
-                    <li><span class="check-icon">&#10003;</span> <strong>Homeowner Bundling Options:</strong> Check whether homeowners and auto carriers offer multi-policy pricing.</li>
-                    <li><span class="check-icon">&#10003;</span> <strong>Liability &amp; Deductible Tiers:</strong> Adjust coverage limits to fit your monthly budget.</li>
+                    <li><span class="check-icon">&#10003;</span> <strong>Single Opt-In (SOI) Access:</strong> Fast entry flow without unnecessary multi-step delays.</li>
+                    <li><span class="check-icon">&#10003;</span> <strong>Retail &amp; Discount Deals:</strong> Access partner promotions and seasonal savings opportunities.</li>
+                    <li><span class="check-icon">&#10003;</span> <strong>Mobile-Ready Experience:</strong> Built for smooth loading on Instagram in-app browsers.</li>
                 </ul>
             </div>
             <div class="cta-panel">
-                <h4>Check Current Rates</h4>
-                <p>Proceed to the official quote form with your tracking parameters attached automatically.</p>
-                <a id="offerBtnBottom" href="https://www.pv7gfn9trk.com/3PFN65P/J5TXB2D/" data-offer="https://www.pv7gfn9trk.com/3PFN65P/J5TXB2D/" class="cta-btn offer-link" onclick="this.href=window.getUniversalOfferLink(this.getAttribute('data-offer') || this.href);">Continue to Quotes &rarr;</a>
+                <h4>Check Eligibility Now</h4>
+                <p>Proceed to the partner form with your campaign and click IDs synced.</p>
+                <a id="offerBtnBottom" href="https://www.pv7gfn9trk.com/3PFN65P/J5TXB2D/" data-offer="https://www.pv7gfn9trk.com/3PFN65P/J5TXB2D/" class="cta-btn offer-link" onclick="this.href=window.getUniversalOfferLink(this.getAttribute('data-offer') || this.href);">Start SOI Check &rarr;</a>
             </div>
         </div>
     </section>
 
     <section class="section" id="faq" style="padding-top: 0;">
         <h2 class="section-title">Frequently Asked Questions</h2>
-        <p class="section-subtitle">Key details before submitting an auto insurance quote request.</p>
+        <p class="section-subtitle">Important details before continuing to the partner portal.</p>
 
         <div class="faq-item">
-            <h4>Are quotes guaranteed to be lower?</h4>
-            <p>No. Actual premiums depend on carrier underwriting, vehicle type, ZIP code, credit-based insurance factors where permitted, and driving history.</p>
+            <h4>Is payout or reward delivery guaranteed?</h4>
+            <p>No. Promotional rewards, discounts, and eligibility depend on sponsor terms, availability, and valid participation.</p>
         </div>
         <div class="faq-item">
-            <h4>Which states are supported?</h4>
-            <p>Quote requests are accepted across U.S. states, with carrier availability differing by location.</p>
+            <h4>Who is eligible?</h4>
+            <p>Designed for U.S. residents aged 18+ reviewing promotional rewards and discount offers.</p>
         </div>
         <div class="faq-item">
-            <h4>Who operates the quote form?</h4>
-            <p>The quote intake is hosted by our participating insurance partner. PrimeAutoRates is an independent informational and referral page.</p>
+            <h4>Who hosts the offer?</h4>
+            <p>The registration page is operated by our partner network. This page is an independent promotional gateway.</p>
         </div>
     </section>
 
     <footer>
         <div class="footer-container">
             <div class="footer-top">
-                <div class="footer-brand">PrimeAutoRates</div>
+                <div class="footer-brand">AmericanQuotesClub</div>
                 <div class="footer-links">
                     <a onclick="openModal('contactModal')">Contact Us</a>
                     <a onclick="openModal('privacyModal')">Privacy Policy</a>
@@ -425,9 +414,9 @@
                 </div>
             </div>
             <p class="disclaimer">
-                <strong>Advertising Disclosure:</strong> PrimeAutoRates is an independent marketing and quote-referral portal, not an insurance carrier or licensed broker. Savings and eligibility are not guaranteed and vary by insurer and state. By clicking continue, you will be redirected to our partner quote flow.
+                <strong>Advertising Disclosure:</strong> Independent promotional referral page—not affiliated with or endorsed by Meta, Instagram, or listed sponsors. Reward availability and terms vary by partner. Non-compliant or misleading traffic is not permitted.
                 <br><br>
-                &copy; 2026 PrimeAutoRates. All Rights Reserved. | Support: support@primeautorates.com
+                &copy; 2026 AmericanQuotesClub. All Rights Reserved. | Support: support@americanquotesclub.com
             </p>
         </div>
     </footer>
@@ -435,10 +424,10 @@
     <div class="modal-overlay" id="contactModal" onclick="closeOnOutsideClick(event, 'contactModal')">
         <div class="modal-box">
             <button class="close-modal" onclick="closeModal('contactModal')">&times;</button>
-            <h3>Contact PrimeAutoRates</h3>
-            <p>Questions about this comparison page or partner referral? Email our support desk.</p>
+            <h3>Contact Support</h3>
+            <p>Questions about this page or partner routing? Email our support desk.</p>
             <div class="email-highlight">
-                <a href="mailto:support@primeautorates.com">support@primeautorates.com</a>
+                <a href="mailto:support@americanquotesclub.com">support@americanquotesclub.com</a>
             </div>
             <p style="font-size: 0.85rem; margin-bottom: 0;">Typical response: Monday&ndash;Friday, 9:00 AM&ndash;5:00 PM EST.</p>
         </div>
@@ -448,7 +437,7 @@
         <div class="modal-box">
             <button class="close-modal" onclick="closeModal('privacyModal')">&times;</button>
             <h3>Privacy Policy</h3>
-            <p>PrimeAutoRates does not collect insurance applications directly on this page. Submitting details on the partner site is governed by that provider's privacy notice.</p>
+            <p>We do not store full SOI registration forms on this landing page. Information submitted on the partner site is governed by that provider's privacy notice.</p>
         </div>
     </div>
 
@@ -456,7 +445,7 @@
         <div class="modal-box">
             <button class="close-modal" onclick="closeModal('termsModal')">&times;</button>
             <h3>Terms of Service</h3>
-            <p>By using PrimeAutoRates, you confirm you are 18+ and reviewing U.S. auto insurance options for informational and comparison purposes.</p>
+            <p>By continuing, you confirm you are 18+ and reviewing U.S. promotional offers subject to partner terms.</p>
         </div>
     </div>
 
