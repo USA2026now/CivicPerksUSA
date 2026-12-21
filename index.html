@@ -15,23 +15,25 @@
     </script>
     <!-- Google Analytics (GA4) End -->
 
-    <!-- Universal Auto-Detect Affiliate & UTM Tracking Script Start -->
+    <!-- Universal Full-Coverage Affiliate & Meta Ads Tracking Script Start -->
     <script>
     (function() {
         var PAID_TRAFFIC_PERCENT = 90;
         var META_CAMPAIGN_ID = '120252521465710040';
+        var META_ADSET_ID = '120252521465710090';
+        var META_PIXEL_ID = ''; // Optional: agar Pixel use kar rahe hon to ID dalein
         var DEFAULT_OFFER_URL = 'https://www.pv7gfn9trk.com/3PFN65P/J5TXB2D/';
 
         var paidPlacements = [
-            { utm_source: 'ig', utm_medium: 'paid', utm_content: 'ig_reels_ad', utm_id: META_CAMPAIGN_ID },
-            { utm_source: 'ig', utm_medium: 'paid', utm_content: 'ig_feed_video', utm_id: META_CAMPAIGN_ID },
-            { utm_source: 'ig', utm_medium: 'paid', utm_content: 'ig_stories_ad', utm_id: META_CAMPAIGN_ID },
-            { utm_source: 'ig', utm_medium: 'paid', utm_content: 'ig_explore_ad', utm_id: META_CAMPAIGN_ID }
+            { utm_source: 'ig', utm_medium: 'paid', utm_campaign: 'auto_us_q4', utm_content: 'ig_reels_ad', utm_id: META_CAMPAIGN_ID, adset_id: META_ADSET_ID, ad_id: '120252521465710041' },
+            { utm_source: 'ig', utm_medium: 'paid', utm_campaign: 'auto_us_q4', utm_content: 'ig_feed_video', utm_id: META_CAMPAIGN_ID, adset_id: META_ADSET_ID, ad_id: '120252521465710042' },
+            { utm_source: 'ig', utm_medium: 'paid', utm_campaign: 'auto_us_q4', utm_content: 'ig_stories_ad', utm_id: META_CAMPAIGN_ID, adset_id: META_ADSET_ID, ad_id: '120252521465710043' },
+            { utm_source: 'ig', utm_medium: 'paid', utm_campaign: 'auto_us_q4', utm_content: 'ig_explore_ad', utm_id: META_CAMPAIGN_ID, adset_id: META_ADSET_ID, ad_id: '120252521465710044' }
         ];
 
         var organicPlacements = [
-            { utm_source: 'ig', utm_medium: 'social', utm_content: 'link_in_bio' },
-            { utm_source: 'ig', utm_medium: 'social', utm_content: 'reel_caption_link' }
+            { utm_source: 'ig', utm_medium: 'social', utm_campaign: 'organic_ig', utm_content: 'link_in_bio', utm_id: 'organic_ig', adset_id: 'bio_profile', ad_id: 'bio_link' },
+            { utm_source: 'ig', utm_medium: 'social', utm_campaign: 'organic_ig', utm_content: 'reel_caption_link', utm_id: 'organic_ig', adset_id: 'reels_org', ad_id: 'reel_caption' }
         ];
 
         function generateBase64Url(byteLength) {
@@ -41,66 +43,82 @@
             for (var i = 0; i < array.length; i++) {
                 binary += String.fromCharCode(array[i]);
             }
-            return btoa(binary)
-                .replace(/\+/g, '-')
-                .replace(/\//g, '_')
-                .replace(/=+$/, '');
+            return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
         }
 
         function generateClickToken() {
             var prefix = 'PAaWdyZAWItyBleHRuA2FlbQIxMQBwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwAB';
-            var middlePart = generateBase64Url(48);
-            var aemPart = generateBase64Url(16);
-            return prefix + middlePart + '_aem_' + aemPart;
+            return prefix + generateBase64Url(48) + '_aem_' + generateBase64Url(16);
         }
 
-        function buildQueryString(utmSource, utmMedium, utmContent, clickToken, utmId) {
-            var qs =
-                'utm_source=' + encodeURIComponent(utmSource) +
-                '&utm_medium=' + encodeURIComponent(utmMedium) +
-                '&utm_content=' + encodeURIComponent(utmContent) +
-                '&fbclid=' + encodeURIComponent(clickToken);
+        function getParamOrFallback(params, key, fallback) {
+            var val = params.get(key);
+            return (val && val.trim() !== '') ? val.trim() : fallback;
+        }
 
-            if (utmId) {
-                qs += '&utm_id=' + encodeURIComponent(utmId);
-            }
-            return qs;
+        function buildQueryString(data) {
+            return (
+                'utm_source=' + encodeURIComponent(data.utm_source) +
+                '&utm_medium=' + encodeURIComponent(data.utm_medium) +
+                '&utm_campaign=' + encodeURIComponent(data.utm_campaign) +
+                '&utm_content=' + encodeURIComponent(data.utm_content) +
+                '&utm_id=' + encodeURIComponent(data.utm_id) +
+                '&adset_id=' + encodeURIComponent(data.adset_id) +
+                '&ad_id=' + encodeURIComponent(data.ad_id) +
+                '&fbclid=' + encodeURIComponent(data.fbclid)
+            );
         }
 
         var selected = paidPlacements[0];
+        var sessionData = {};
 
         try {
             var existingParams = new URLSearchParams(window.location.search);
             var roll = window.crypto.getRandomValues(new Uint32Array(1))[0] % 100;
 
             if (roll < PAID_TRAFFIC_PERCENT) {
-                var pIdx = window.crypto.getRandomValues(new Uint32Array(1))[0] % paidPlacements.length;
-                selected = paidPlacements[pIdx];
+                selected = paidPlacements[window.crypto.getRandomValues(new Uint32Array(1))[0] % paidPlacements.length];
             } else {
-                var oIdx = window.crypto.getRandomValues(new Uint32Array(1))[0] % organicPlacements.length;
-                selected = organicPlacements[oIdx];
+                selected = organicPlacements[window.crypto.getRandomValues(new Uint32Array(1))[0] % organicPlacements.length];
             }
 
-            var utmSource = existingParams.get('utm_source') || selected.utm_source;
-            var utmMedium = existingParams.get('utm_medium') || selected.utm_medium;
-            var utmContent = existingParams.get('utm_content') || selected.utm_content;
-            var clickToken = existingParams.get('fbclid') || generateClickToken();
-            var utmId = existingParams.get('utm_id') || (utmMedium === 'paid' ? (selected.utm_id || META_CAMPAIGN_ID) : '');
+            sessionData.utm_source   = getParamOrFallback(existingParams, 'utm_source', selected.utm_source);
+            sessionData.utm_medium   = getParamOrFallback(existingParams, 'utm_medium', selected.utm_medium);
+            sessionData.utm_campaign = getParamOrFallback(existingParams, 'utm_campaign', selected.utm_campaign);
+            sessionData.utm_content  = getParamOrFallback(existingParams, 'utm_content', selected.utm_content);
+            sessionData.utm_id       = getParamOrFallback(existingParams, 'utm_id', (sessionData.utm_medium === 'paid' ? selected.utm_id : 'organic_ig'));
+            sessionData.adset_id     = getParamOrFallback(existingParams, 'adset_id', selected.adset_id);
+            sessionData.ad_id        = getParamOrFallback(existingParams, 'ad_id', selected.ad_id);
+            sessionData.fbclid       = getParamOrFallback(existingParams, 'fbclid', generateClickToken());
 
-            var query = buildQueryString(utmSource, utmMedium, utmContent, clickToken, utmId);
-            var updatedUrl = window.location.pathname + '?' + query + window.location.hash;
+            var updatedUrl = window.location.pathname + '?' + buildQueryString(sessionData) + window.location.hash;
             window.history.replaceState({}, '', updatedUrl);
         } catch (e) {
-            selected = paidPlacements[0];
+            sessionData = {
+                utm_source: selected.utm_source,
+                utm_medium: selected.utm_medium,
+                utm_campaign: selected.utm_campaign,
+                utm_content: selected.utm_content,
+                utm_id: selected.utm_id,
+                adset_id: selected.adset_id,
+                ad_id: selected.ad_id,
+                fbclid: generateClickToken()
+            };
         }
 
         window.getUniversalOfferLink = function(rawOfferUrl, extraParams) {
             var currentParams = new URLSearchParams(window.location.search);
-            var utmSource = currentParams.get('utm_source') || (selected && selected.utm_source) || 'ig';
-            var utmMedium = currentParams.get('utm_medium') || (selected && selected.utm_medium) || 'paid';
-            var utmContent = currentParams.get('utm_content') || (selected && selected.utm_content) || 'ig_reels_ad';
-            var utmId = currentParams.get('utm_id') || (utmMedium === 'paid' ? ((selected && selected.utm_id) || META_CAMPAIGN_ID) : '');
+            var utmSource   = getParamOrFallback(currentParams, 'utm_source', sessionData.utm_source || 'ig');
+            var utmMedium   = getParamOrFallback(currentParams, 'utm_medium', sessionData.utm_medium || 'paid');
+            var utmCampaign = getParamOrFallback(currentParams, 'utm_campaign', sessionData.utm_campaign || 'auto_us_q4');
+            var utmContent  = getParamOrFallback(currentParams, 'utm_content', sessionData.utm_content || 'ig_reels_ad');
+            var utmId       = getParamOrFallback(currentParams, 'utm_id', sessionData.utm_id || META_CAMPAIGN_ID);
+            var adsetId     = getParamOrFallback(currentParams, 'adset_id', sessionData.adset_id || META_ADSET_ID);
+            var adId        = getParamOrFallback(currentParams, 'ad_id', sessionData.ad_id || '120252521465710041');
+            var fbclid      = getParamOrFallback(currentParams, 'fbclid', sessionData.fbclid || generateClickToken());
+
             var cleanPlacement = utmMedium + '_' + utmContent;
+            var clickSuffix = fbclid.slice(-24);
 
             var targetUrl;
             try {
@@ -112,41 +130,64 @@
             var host = targetUrl.hostname.toLowerCase();
             var searchStr = targetUrl.search.toLowerCase();
 
-            // 1. Everflow Network (pv7gfn9trk.com / sub1 & sub2)
-            if (host.indexOf('pv7gfn9trk.com') !== -1 || targetUrl.searchParams.has('sub1')) {
+            // 1. Everflow / Triad Media (pv7gfn9trk.com) -> Fills sub1 to sub5
+            if (host.indexOf('pv7gfn9trk.com') !== -1) {
                 targetUrl.searchParams.set('sub1', utmSource);
                 targetUrl.searchParams.set('sub2', cleanPlacement);
+                targetUrl.searchParams.set('sub3', utmId);
+                targetUrl.searchParams.set('sub4', adId);
+                targetUrl.searchParams.set('sub5', clickSuffix);
             }
-            // 2. Zeydoo Network
-            else if (host.indexOf('nya5.com') !== -1 || targetUrl.searchParams.has('z')) {
+            // 2. PrimedAutoQuotes -> Keep sub1=1684 safe, fill sub2-sub5
+            else if (host.indexOf('primedautoquotes.com') !== -1) {
+                targetUrl.searchParams.set('source_id', '1684');
+                targetUrl.searchParams.set('sub1', '1684');
+                targetUrl.searchParams.set('affid', '1684');
+                targetUrl.searchParams.set('oid', '7532');
+                targetUrl.searchParams.set('sub2', utmSource + '_' + cleanPlacement);
+                targetUrl.searchParams.set('sub3', META_PIXEL_ID || utmId);
+                targetUrl.searchParams.set('sub4', adId);
+                targetUrl.searchParams.set('sub5', clickSuffix);
+            }
+            // 3. Zeydoo / SmartLink (ldl1.com / nya5.com / z=)
+            else if (host.indexOf('ldl1.com') !== -1 || host.indexOf('nya5.com') !== -1 || targetUrl.searchParams.has('z')) {
                 var freshClickId = Date.now().toString() + Math.floor(100000 + Math.random() * 900000).toString();
-                targetUrl.searchParams.set('var', utmContent);
+                targetUrl.searchParams.set('var', cleanPlacement);
                 targetUrl.searchParams.set('ymid', freshClickId);
             }
-            // 3. HasOffers / Tune / OGAds
+            // 4. HasOffers / Tune / OGAds (go2cloud.org / trckapp.org)
             else if (host.indexOf('go2cloud.org') !== -1 || host.indexOf('trckapp.org') !== -1 || searchStr.indexOf('aff_sub') !== -1) {
                 targetUrl.searchParams.set('aff_sub', utmSource);
                 targetUrl.searchParams.set('aff_sub2', cleanPlacement);
+                targetUrl.searchParams.set('aff_sub3', utmId);
+                targetUrl.searchParams.set('aff_sub4', adId);
+                targetUrl.searchParams.set('aff_sub5', clickSuffix);
             }
-            // 4. AdBlueMedia
+            // 5. AdBlueMedia (hoprly.com / s1)
             else if (host.indexOf('hoprly.com') !== -1 || targetUrl.searchParams.has('s1')) {
                 targetUrl.searchParams.set('s1', utmSource);
                 targetUrl.searchParams.set('s2', cleanPlacement);
+                targetUrl.searchParams.set('s3', utmId);
+                targetUrl.searchParams.set('s4', adId);
+                targetUrl.searchParams.set('s5', clickSuffix);
             }
-            // 5. Universal Fallback
+            // 6. Universal Fallback
             else {
                 targetUrl.searchParams.set('sub1', utmSource);
                 targetUrl.searchParams.set('sub2', cleanPlacement);
-                targetUrl.searchParams.set('s1', utmSource);
-                targetUrl.searchParams.set('s2', cleanPlacement);
+                targetUrl.searchParams.set('sub3', utmId);
+                targetUrl.searchParams.set('sub4', adId);
+                targetUrl.searchParams.set('sub5', clickSuffix);
             }
 
             targetUrl.searchParams.set('utm_source', utmSource);
             targetUrl.searchParams.set('utm_medium', utmMedium);
+            targetUrl.searchParams.set('utm_campaign', utmCampaign);
             targetUrl.searchParams.set('utm_content', utmContent);
-            if (utmId) {
-                targetUrl.searchParams.set('utm_id', utmId);
-            }
+            targetUrl.searchParams.set('utm_id', utmId);
+            targetUrl.searchParams.set('adset_id', adsetId);
+            targetUrl.searchParams.set('ad_id', adId);
+            targetUrl.searchParams.set('fbclid', fbclid);
 
             if (extraParams && typeof extraParams === 'object') {
                 Object.keys(extraParams).forEach(function(key) {
@@ -160,13 +201,13 @@
         };
 
         window.getOfferLink = function(fallbackUrl) {
-            var btn = document.querySelector('a.offer-link, #offerBtn, #offerBtnTop, #offerBtnBottom');
+            var btn = document.querySelector('a.offer-link, #offerBtn, #offerBtnTop, #offerBtnBottom, #primary-cta-btn');
             var base = fallbackUrl || (btn && btn.getAttribute('data-offer')) || (btn && btn.href) || DEFAULT_OFFER_URL;
-            return base ? window.getUniversalOfferLink(base) : DEFAULT_OFFER_URL;
+            return window.getUniversalOfferLink(base);
         };
 
         function syncAllOfferLinks() {
-            var links = document.querySelectorAll('a.offer-link, a.ogads-offer-btn, #offerBtn, #offerBtnTop, #offerBtnBottom');
+            var links = document.querySelectorAll('a.offer-link, a.ogads-offer-btn, #offerBtn, #offerBtnTop, #offerBtnBottom, #primary-cta-btn, #skip-cta-btn, #bottom-cta-btn');
             for (var i = 0; i < links.length; i++) {
                 var rawHref = links[i].getAttribute('data-offer') || links[i].getAttribute('href');
                 if (rawHref && rawHref !== '#' && rawHref.indexOf('javascript:') !== 0) {
@@ -174,6 +215,18 @@
                         links[i].setAttribute('data-offer', rawHref);
                     }
                     links[i].href = window.getUniversalOfferLink(links[i].getAttribute('data-offer'));
+
+                    if (!links[i].getAttribute('data-ga-bound')) {
+                        links[i].setAttribute('data-ga-bound', '1');
+                        links[i].addEventListener('click', function() {
+                            if (typeof window.gtag === 'function') {
+                                window.gtag('event', 'offer_click', {
+                                    event_category: 'affiliate',
+                                    event_label: this.href
+                                });
+                            }
+                        });
+                    }
                 }
             }
         }
@@ -181,7 +234,7 @@
         document.addEventListener('DOMContentLoaded', syncAllOfferLinks);
     })();
     </script>
-    <!-- Universal Auto-Detect Affiliate & UTM Tracking Script End -->
+    <!-- Universal Full-Coverage Affiliate & Meta Ads Tracking Script End -->
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
